@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM web_sessions WHERE token_hash IN (SELECT token_hash FROM web_sessions\n         WHERE last_seen <= now() - make_interval(secs => $1::int) ORDER BY last_seen LIMIT 50)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2aba1cd77d21c8f68782aa414409e7014e632a864cd65cbc2ef8dac47cdb2c5a"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE entries SET deleted_at = now() - make_interval(secs => $2::int) WHERE owner_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f12abfedd1200a21565384f614673ec4055a99cd6c88437c3830d5af68c0e03d"
+}

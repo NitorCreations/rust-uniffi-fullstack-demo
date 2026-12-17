@@ -1,0 +1,28 @@
+[package]
+name = "fieldlog-service-runtime"
+description = "Shared HTTP service bootstrap, environment parsing, tracing, metrics, and graceful shutdown"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "fieldlog_service_runtime"
+path = "src/lib.rs"
+
+[dependencies]
+axum.workspace = true
+prometheus.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["net", "signal"] }
+tracing.workspace = true
+tracing-subscriber = { workspace = true, features = ["json"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt"] }
+tower.workspace = true
+
+[lints]
+workspace = true

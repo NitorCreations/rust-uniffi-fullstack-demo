@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE entries SET title = $3, note = $4, latitude = $5, longitude = $6, tags = $8,\n                            observed_at = COALESCE($9, observed_at), revision = revision + 1, updated_at = now(), change_xid = pg_current_xact_id()\n         WHERE id = $1 AND owner_id = $2 AND deleted_at IS NULL AND ($7::bigint IS NULL OR revision = $7)\n         RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Float8",
+        "Float8",
+        "Int8",
+        "TextArray",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "7e40e274f16eea6f56cd4d166a6a800164f5e93657a67ddc4c3de909c82ad915"
+}

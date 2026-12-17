@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO entry_photos (id, entry_id, position, object_key, byte_size, sha256)\n         SELECT photo.id, $1, photo.position, photo.object_key, photo.byte_size, photo.sha256\n         FROM unnest($2::uuid[], $3::int2[], $4::text[], $5::int4[], $6::bytea[])\n              AS photo(id, position, object_key, byte_size, sha256)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray",
+        "Int2Array",
+        "TextArray",
+        "Int4Array",
+        "ByteaArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "59ad32cc055b9429193ec1d6b871c71fdaf46791a8ebaa602950ee79a811876f"
+}

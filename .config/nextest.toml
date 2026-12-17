@@ -1,0 +1,12 @@
+# Tests that drain the shared photo_deletions queue, or queue due rows and read them back, run one at a time.
+# Each drain removes every due deletion with its own object store, so it would take another test's queued rows.
+# cargo nextest runs each test in its own process, where the in-process PHOTO_DELETION_LOCK cannot serialize them.
+[test-groups]
+object-deletions = { max-threads = 1 }
+
+[[profile.default.overrides]]
+filter = '''
+(binary(postgres) & test(/^(server_serves_both_listeners_and_shuts_down|photo_objects_are_cleaned_up|audio_objects_are_cleaned_up|photo_uploaded_before_a_processing_timeout|replayed_photo_writes|deleted_entries_can_be_restored|maintenance_)/))
+| (package(backend) & test(/^(photo_store::tests::(slow_object_deletion_does_not_hold_a_transaction_open|the_deletion_worker_drains_the_queue_when_notified_and_stops)|db::tests::the_deletion_queue_reschedules_forgets_and_abandons_only_reservations)$/))
+'''
+test-group = "object-deletions"

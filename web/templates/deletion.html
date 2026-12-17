@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ copy.deletion_page_title }}{% endblock %}
+{% block content %}
+  <h1>{{ copy.deletion_heading }}</h1>
+  {% if let Some(token) = csrf %}
+  <p>{{ copy.deletion_confirm_body }}</p>
+  <form class="form-actions" method="post" action="/account/delete/confirm">
+    <input type="hidden" name="csrf" value="{{ token }}">
+    <button class="button danger" type="submit">{{ copy.deletion_confirm_button }}</button>
+    <a class="button secondary" href="/account">{{ copy.cancel }}</a>
+  </form>
+  {% else if let Some(waiting) = pending %}
+    {% if waiting %}
+      <p>{{ copy.deletion_pending_body }}</p>
+      <div class="form-actions"><a class="button secondary" href="/account/delete/status">{{ copy.deletion_check_again }}</a></div>
+    {% else %}
+      <p>{{ copy.deletion_complete_body }}</p>
+    {% endif %}
+  {% else %}
+    <p>{{ copy.deletion_entry_body }}</p>
+    <div class="form-actions"><a class="button" href="/account">{{ copy.deletion_entry_cta }}</a></div>
+  {% endif %}
+{% endblock %}

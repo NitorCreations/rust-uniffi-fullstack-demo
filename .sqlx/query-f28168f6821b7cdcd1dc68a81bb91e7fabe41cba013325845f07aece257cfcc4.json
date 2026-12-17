@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO web_login_attempts (state_hash, browser_hash, nonce, verifier, destination, reauth_session)\n         VALUES ($1, $2, $3, $4, $6, $5)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Bytea",
+        "Bytea",
+        "Text",
+        "Text",
+        "Bytea",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f28168f6821b7cdcd1dc68a81bb91e7fabe41cba013325845f07aece257cfcc4"
+}

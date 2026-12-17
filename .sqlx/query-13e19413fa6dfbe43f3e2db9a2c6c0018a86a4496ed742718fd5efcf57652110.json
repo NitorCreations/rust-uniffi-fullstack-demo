@@ -1,0 +1,386 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e.id, e.owner_id, m.request_id, m.digest, m.entry_id, m.owner_id AS receipt_owner, e.revision, e.title, e.note,\n              e.created_at AS \"created_at: Timestamp\", e.observed_at AS \"observed_at: Timestamp\", e.updated_at AS \"updated_at: Timestamp\",\n              e.latitude, e.longitude, e.deleted_at AS \"entry_deleted_at: Timestamp\", p.object_key, p.byte_size, p.sha256,\n              au.id AS audio_id, au.object_key AS audio_key, au.byte_size AS audio_size, au.duration_ms, au.sha256 AS audio_sha256,\n              pd.object_key AS pending_photo_key, pd.next_attempt AS \"photo_next_attempt: Timestamp\",\n              pu.object_key AS reserved_photo_key, pu.expires_at AS \"reservation_expires_at: Timestamp\",\n              i.issuer, i.subject, a.id AS account_id,\n              d.deleted_at AS \"deleted_at: Timestamp\"\n       FROM entries e LEFT JOIN entry_photos p ON p.entry_id = e.id LEFT JOIN entry_audio au ON au.entry_id = e.id\n       CROSS JOIN photo_deletions pd CROSS JOIN pending_uploads pu\n       CROSS JOIN account_identities i JOIN accounts a ON a.id = i.account_id\n       CROSS JOIN deleted_identities d CROSS JOIN mutation_receipts m LIMIT 0",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "owner_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "owner_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "request_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "mutation_receipts",
+            "name": "request_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "digest",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "mutation_receipts",
+            "name": "digest"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "entry_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "mutation_receipts",
+            "name": "entry_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "receipt_owner",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "mutation_receipts",
+            "name": "owner_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "revision",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "revision"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "note"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "created_at: Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "observed_at: Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "observed_at"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "updated_at: Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "latitude",
+        "type_info": "Float8",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "latitude"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "longitude",
+        "type_info": "Float8",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "longitude"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "entry_deleted_at: Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "deleted_at"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "object_key",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entry_photos",
+            "name": "object_key"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "byte_size",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "entry_photos",
+            "name": "byte_size"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "sha256",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "entry_photos",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "audio_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "entry_audio",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "audio_key",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entry_audio",
+            "name": "object_key"
+          }
+        }
+      },
+      {
+        "ordinal": 20,
+        "name": "audio_size",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "entry_audio",
+            "name": "byte_size"
+          }
+        }
+      },
+      {
+        "ordinal": 21,
+        "name": "duration_ms",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "entry_audio",
+            "name": "duration_ms"
+          }
+        }
+      },
+      {
+        "ordinal": 22,
+        "name": "audio_sha256",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "entry_audio",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 23,
+        "name": "pending_photo_key",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "photo_deletions",
+            "name": "object_key"
+          }
+        }
+      },
+      {
+        "ordinal": 24,
+        "name": "photo_next_attempt: Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "photo_deletions",
+            "name": "next_attempt"
+          }
+        }
+      },
+      {
+        "ordinal": 25,
+        "name": "reserved_photo_key",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "pending_uploads",
+            "name": "object_key"
+          }
+        }
+      },
+      {
+        "ordinal": 26,
+        "name": "reservation_expires_at: Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "pending_uploads",
+            "name": "expires_at"
+          }
+        }
+      },
+      {
+        "ordinal": 27,
+        "name": "issuer",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "account_identities",
+            "name": "issuer"
+          }
+        }
+      },
+      {
+        "ordinal": 28,
+        "name": "subject",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "account_identities",
+            "name": "subject"
+          }
+        }
+      },
+      {
+        "ordinal": 29,
+        "name": "account_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 30,
+        "name": "deleted_at: Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "deleted_identities",
+            "name": "deleted_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "13e19413fa6dfbe43f3e2db9a2c6c0018a86a4496ed742718fd5efcf57652110"
+}

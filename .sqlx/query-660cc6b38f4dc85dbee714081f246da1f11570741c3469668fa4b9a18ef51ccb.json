@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT uuid_extract_timestamp($1) <= clock_timestamp() - make_interval(secs => $2::int) AS \"expired!\",\n                  uuid_extract_timestamp($1) > clock_timestamp() + make_interval(secs => $3::int) AS \"future!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "expired!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "future!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "660cc6b38f4dc85dbee714081f246da1f11570741c3469668fa4b9a18ef51ccb"
+}

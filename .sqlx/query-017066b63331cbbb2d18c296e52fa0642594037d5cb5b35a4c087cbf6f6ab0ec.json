@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM web_sessions WHERE token_hash IN\n         (SELECT token_hash FROM web_sessions WHERE account_id = $1\n          ORDER BY created_at DESC, token_hash DESC OFFSET 9)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "017066b63331cbbb2d18c296e52fa0642594037d5cb5b35a4c087cbf6f6ab0ec"
+}

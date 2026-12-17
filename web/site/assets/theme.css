@@ -1,0 +1,281 @@
+/* BEGIN GENERATED THEME TOKENS */
+/* Generated from theme/tokens.json via `bun run theme:sync`. Do not edit by hand. */
+:root {
+  color-scheme: light dark;
+  --paper: #f5f4de;
+  --canvas: #f8f8ef;
+  --surface: #fffef7;
+  --ink: #0b3434;
+  --muted: #49645e;
+  --green: #16574a;
+  --mint: #83d8ae;
+  --line: #d7dfd2;
+  --button-ink: #fffef7;
+  --button-hover: #0b3434;
+  --danger-bg: #9e3222;
+  --danger-hover: #742014;
+  --danger-ink: #fffef7;
+  --error-bg: #fff0e8;
+  --error-border: #aa5a49;
+  --error-ink: #742d21;
+  --launch-bg: #0b3434;
+  --launch-ink: #f5f4de;
+  --launch-border: #6b9b8a;
+  --surface-container-lowest: #fffef7;
+  --surface-container-high: #ececd8;
+  --surface-container-highest: #e3e5d4;
+  --secondary-container: #e4ede6;
+  --tertiary: #228166;
+  --tertiary-container: #cff3df;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: Georgia, 'Times New Roman', serif;
+  --radius-sm: .5rem;
+  --radius-md: .55rem;
+  --radius-lg: .8rem;
+  --radius-icon: .55rem;
+  --control-min-height: 2.85rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #182a26;
+  --canvas: #101c1a;
+  --surface: #152422;
+  --ink: #eef4ec;
+  --muted: #a6beb7;
+  --green: #7fd4aa;
+  --mint: #9fe6c3;
+  --line: #29413c;
+  --button-ink: #0b201c;
+  --button-hover: #a5e6c5;
+  --danger-bg: #cf513d;
+  --danger-hover: #e26b57;
+  --danger-ink: #120807;
+  --error-bg: #321815;
+  --error-border: #c56d5c;
+  --error-ink: #ffd4cb;
+  --launch-bg: #182c28;
+  --launch-ink: #eef4ec;
+  --launch-border: #3d6359;
+  --surface-container-lowest: #0c1614;
+  --surface-container-high: #1e332e;
+  --surface-container-highest: #243b35;
+  --secondary-container: #1e332e;
+  --tertiary: #9fe6c3;
+  --tertiary-container: #1e332e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #182a26;
+    --canvas: #101c1a;
+    --surface: #152422;
+    --ink: #eef4ec;
+    --muted: #a6beb7;
+    --green: #7fd4aa;
+    --mint: #9fe6c3;
+    --line: #29413c;
+    --button-ink: #0b201c;
+    --button-hover: #a5e6c5;
+    --danger-bg: #cf513d;
+    --danger-hover: #e26b57;
+    --danger-ink: #120807;
+    --error-bg: #321815;
+    --error-border: #c56d5c;
+    --error-ink: #ffd4cb;
+    --launch-bg: #182c28;
+    --launch-ink: #eef4ec;
+    --launch-border: #3d6359;
+    --surface-container-lowest: #0c1614;
+    --surface-container-high: #1e332e;
+    --surface-container-highest: #243b35;
+    --secondary-container: #1e332e;
+    --tertiary: #9fe6c3;
+    --tertiary-container: #1e332e;
+  }
+}
+/* END GENERATED THEME TOKENS */
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 1rem/1.55 var(--sans); }
+img { max-width: 100%; }
+a { color: var(--green); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  inset: .5rem auto auto .5rem;
+  transform: translateY(-200%);
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding-inline-start: .75rem;
+  border-left: 1px solid var(--line);
+}
+
+.lang-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 2.25rem;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+}
+
+.lang-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: calc(2.25rem - 6px);
+  padding: 0 .45rem;
+  border: 0;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.lang-option:hover {
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lang-option[aria-pressed="true"],
+.lang-option[aria-current="true"] {
+  background: var(--green);
+  color: var(--button-ink);
+  cursor: default;
+}
+
+.theme-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+
+.theme-button svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.theme-button[hidden] {
+  display: none;
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .theme-icon-sun {
+    display: block;
+  }
+}
+
+.theme-button:hover {
+  border-color: var(--green);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.footer-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.footer-lang-label {
+  color: var(--muted);
+}
+
+.footer-lang-current {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.footer-lang a {
+  padding-block: .55rem;
+}
+
+@media (max-width: 36rem) {
+  .nav-controls {
+    order: 2;
+    margin-inline-start: auto;
+    padding-inline-start: 0;
+    border-left: 0;
+  }
+}
+
+.local-preview {
+  margin: 0;
+  padding: .6rem 1rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-align: center;
+  font-size: .9rem;
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .skip-link, .local-preview, .nav-controls, .lang-switch, .lang-picker, .footer-lang, .theme-button { display: none !important; }
+}
+
+.local-preview a { font-weight: 700; }

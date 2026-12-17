@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM photo_deletions WHERE object_key = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d7c2eb7a5cb20323239da01f71c1b3bebc9ba1f0a334f58d95d7d5b38d5f6cac"
+}

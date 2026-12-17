@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fieldlog Theme Tokens",
+  "description": "Single source of truth for Fieldlog light and dark theme colors in W3C DTCG-compatible JSON.",
+  "type": "object",
+  "required": ["color"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "color": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["$type", "$description", "$value"],
+        "additionalProperties": false,
+        "properties": {
+          "$type": {
+            "const": "color"
+          },
+          "$description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "$value": {
+            "type": "object",
+            "required": ["light", "dark"],
+            "additionalProperties": false,
+            "properties": {
+              "light": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "dark": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            }
+          },
+          "$extensions": {
+            "type": "object",
+            "properties": {
+              "fieldlog": {
+                "type": "object",
+                "required": ["group", "label"],
+                "additionalProperties": false,
+                "properties": {
+                  "group": {
+                    "type": "string",
+                    "enum": ["surfaces", "text", "brand", "danger", "launch", "material3"]
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

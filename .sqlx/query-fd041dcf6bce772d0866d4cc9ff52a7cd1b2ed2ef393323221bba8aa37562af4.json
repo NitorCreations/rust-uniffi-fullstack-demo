@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO entry_tombstones (entry_id, owner_id, deleted_at)\n         VALUES ($1, $3, now() - make_interval(days => $4::int) - interval '1 minute'), ($2, $3, now())",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fd041dcf6bce772d0866d4cc9ff52a7cd1b2ed2ef393323221bba8aa37562af4"
+}

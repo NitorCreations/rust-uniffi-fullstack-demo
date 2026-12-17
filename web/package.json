@@ -1,0 +1,28 @@
+{
+  "name": "fieldlog-web",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "format": "cd .. && ./web/node_modules/.bin/oxfmt -c .oxfmtrc.json web/scripts web/static/notes.js web/site/assets/theme.js theme/preview/studio.js",
+    "format:check": "cd .. && ./web/node_modules/.bin/oxfmt --check -c .oxfmtrc.json web/scripts web/static/notes.js web/site/assets/theme.js theme/preview/studio.js",
+    "lint": "cd .. && ./web/node_modules/.bin/oxlint -c .oxlintrc.json --deny-warnings web/scripts web/static/notes.js web/site/assets/theme.js theme/preview/studio.js",
+    "lint:fix": "cd .. && ./web/node_modules/.bin/oxlint --fix -c .oxlintrc.json web/scripts web/static/notes.js web/site/assets/theme.js theme/preview/studio.js",
+    "typecheck": "bun check",
+    "test:web": "bun test --check --timeout 30000",
+    "site:build": "bun scripts/build-site.ts",
+    "theme:sync": "bun scripts/sync-theme.ts",
+    "theme:check": "bun scripts/sync-theme.ts --check",
+    "theme:preview": "bun scripts/theme-preview.ts",
+    "theme:preview:build": "bun scripts/build-theme-preview.ts",
+    "vendor:htmx": "bun scripts/vendor-htmx.ts",
+    "vendor:leaflet": "bun scripts/vendor-leaflet.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "htmx.org": "2.0.11",
+    "leaflet": "1.9.4",
+    "oxfmt": "^0.79.0",
+    "oxlint": "^1.94.0",
+    "playwright-core": "1.65.1"
+  }
+}

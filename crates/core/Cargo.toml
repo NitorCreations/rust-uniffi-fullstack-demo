@@ -1,0 +1,60 @@
+[package]
+name = "fieldlog-core"
+description = "Shared mobile core: business logic and API client exposed to Swift and Kotlin with UniFFI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+build = "../../build.rs"
+
+[lib]
+# staticlib for the iOS XCFramework, cdylib for Android (.so) and for generating bindings,
+# lib for Rust tests.
+crate-type = ["lib", "staticlib", "cdylib"]
+name = "fieldlog_core"
+
+[[example]]
+name = "check_release_configuration"
+# Run the argument parser tests, which Cargo skips in examples by default.
+test = true
+
+[features]
+# Exposes otherwise private parsers and decoders to the targets in fuzz/.
+fuzzing = []
+
+[dependencies]
+api-types.workspace = true
+async-trait.workspace = true
+base64.workspace = true
+bytes.workspace = true
+# The bundled time zone database gives the same calendar dates on iOS, Android, and in tests.
+jiff = { workspace = true, features = ["tzdb-bundle-always"] }
+openidconnect.workspace = true
+reqwest = { workspace = true, features = ["form", "stream"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["fs", "io-util", "sync", "time"] }
+uniffi = { workspace = true, features = ["tokio"] }
+uuid = { workspace = true, features = ["v4"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+webpki-root-certs.workspace = true
+
+[dev-dependencies]
+aws-lc-rs.workspace = true
+axum = { workspace = true, features = ["multipart"] }
+clap.workspace = true
+jsonwebtoken.workspace = true
+proptest.workspace = true
+proptest-state-machine.workspace = true
+rcgen.workspace = true
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt-multi-thread", "test-util"] }
+tokio-rustls.workspace = true
+
+[lints]
+workspace = true

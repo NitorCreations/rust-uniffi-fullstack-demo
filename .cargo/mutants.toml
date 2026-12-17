@@ -1,0 +1,113 @@
+# cargo-mutants configuration, used by scripts/mutants.sh and by plain `cargo mutants`.
+# See https://mutants.rs/ for every option.
+
+# nextest applies the test groups in .config/nextest.toml, which the object deletion tests rely on.
+test_tool = "nextest"
+
+# Each run tests a copy of the source tree.
+# Leave out ignored files, such as mobile build output, web dependencies, and fuzz corpora.
+gitignore = true
+
+# Every mutant is rebuilt, so build without debug info.
+profile = "mutants"
+
+# Build feature-gated code too, such as web-common's `tokens` and `reqwest` modules,
+# which a package's own tests would otherwise leave uncompiled and report as missed.
+all_features = true
+
+# A mutant that only slows a test down is reported as a timeout, so allow for a loaded machine.
+timeout_multiplier = 3.0
+minimum_test_timeout = 60
+
+# Code that the tests of its own package cannot observe.
+exclude_globs = [
+  # Thin wrappers that exist only for the fuzz targets.
+  "**/fuzzing.rs",
+  # Example and fixture binaries.
+  "crates/core/examples/**",
+  "web/examples/**",
+  # Process entry points: startup wiring, signal handling, and command-line dispatch.
+  "backend/src/main.rs",
+  "crates/uniffi-bindgen/src/main.rs",
+  "crates/xtask/src/main.rs",
+]
+
+# Mutants that no test can observe, each matched as narrowly as its description allows.
+exclude_re = [
+  # Functions compiled only with a crate's `fuzzing` feature, which the tests build without.
+  "callback_parts",
+  "journal_round_trips",
+  "canonical_object_key",
+  "metadata_len",
+  # The variant compiled only without `local-dev`, which the all-features build leaves out.
+  "backend/src/config/photos.rs:1[5-6][0-9]:.*read_local_photo_store",
+  # Choose whether to log a failed cleanup of a temporary file, with no other effect.
+  "backend/src/photo_store.rs:.*replace != with == in local_put",
+  # The empty router compiled only without `docs`, which the all-features build leaves out.
+  "backend/src/openapi.rs:3[6-9][0-9]:.*replace docs_router",
+  # No web route uses PUT or DELETE, so those arms of the web route documentation never run.
+  "backend/src/openapi.rs:.*delete match arm HttpMethod::(Put|Delete) in <impl Modify for WebRoutesDoc>::modify",
+  # Every write locks the account row first, so the account cannot vanish before its rows are inserted.
+  "backend/src/db.rs:.*delete match arm Some\\(\"entries_owner_id_fkey\" \\| \"mutation_receipts_owner_id_fkey\"\\) in owner_write_error$",
+  # openidconnect refuses an ID token with more than one audience before this check runs.
+  "backend/src/web_auth/oidc.rs:.*replace > with < in verify_callback_id_token$",
+  # Creates reach these arms never, because receiving the form already refuses a fifth or oversized photo.
+  "backend/src/web.rs:.*delete match arm ApiError::(Validation\\(ValidationError::InvalidPhotoList\\)|PayloadTooLarge\\(_\\)) in new_note_failure$",
+  # Read the process environment, which tests cannot change without unsafe code.
+  "crates/service-runtime/src/env.rs:.*replace (ServiceEnvironment::from_env|LogFormat::from_env|parse_optional_socket_addr) -> ",
+  # Install the process-wide tracing subscriber, wait for process signals, or serve until shutdown.
+  "crates/service-runtime/src/logging.rs:.*replace init_tracing with \\(\\)$",
+  "crates/service-runtime/src/server.rs:.*replace (shutdown_signal with \\(\\)|serve_with_optional_admin -> )",
+  # Read build-time issuer settings, which test builds leave unset.
+  "crates/core/src/auth.rs:.*delete ! in OidcClient::configured$",
+  "crates/core/src/auth.rs:.*replace native_(issuer|callback_url) -> Option<String> with",
+  # Notes observed today take the earlier branch, so before and on today agree here.
+  "crates/api-types/src/listing.rs:.*replace < with <= in date_section$",
+  # The time zone database names no zone the character filter refuses, so the filter only adds defence in depth.
+  "web/src/i18n.rs:.*replace && with \\|\\| in viewer_time_zone$",
+  # The variant without local-dev, which all-features test builds never compile.
+  "web/src/routes/marketing.rs:18[0-9]:.*replace local_notebook_link -> String with",
+  # Read the real environment and SDK directory, or only run adb, emulator, avdmanager, or xcrun
+  # and hand their output to the tested pure functions.
+  "crates/xtask/src/mobile.rs:.*replace resolve_android_home -> Option<PathBuf> with ",
+  "crates/xtask/src/mobile.rs:.* (select_or_boot_android_emulator|select_or_create_ios_simulator|find_running_android_emulator|query_avd_name|adb_shell_getprop|wait_for_android_boot|verify_dedicated_ios_simulator|open_simulator_ui) -> ",
+  "crates/xtask/src/mobile.rs:.*replace stop_emulator with \\(\\)$",
+  "crates/xtask/src/mobile.rs:.*(replace create_android_avd -> |delete ! in create_android_avd$)",
+  # Start, wait for, and remove the disposable Postgres container.
+  "crates/xtask/src/builtins.rs:.*delete ! in run_live_rust_tests$",
+  "crates/xtask/src/disposable_postgres.rs:.*(replace (<impl Drop for DisposablePostgres>::drop|remove_container) with |exit_after_removal|interrupt\\(\\)|DisposablePostgres::name|in remove_container$)",
+  # A stored note took its upload reservations, so discarding its objects does nothing,
+  # and the uploads of a create that lost to a concurrent replay expire with their reservations either way.
+  "backend/src/entry_storage.rs:.*delete ! in write_create$",
+  # Without the early return, access_locked checks the same scope and returns the same fresh cached token.
+  "crates/core/src/auth.rs:.*replace match guard token.is_fresh\\(\\) with false in AuthSession::refresh_if_current$",
+  # Compiled only without debug assertions, which test builds have.
+  "crates/core/src/auth.rs:.*replace != with == in AuthSession::build$",
+  "crates/core/src/client.rs:.* in check_release_backend$",
+  "crates/core/src/client.rs:.*replace check_release_backend -> ",
+  # The merged listing is checked against the same limit, so a page one note over it is refused there.
+  "crates/core/src/client.rs:\\d+:30: replace > with == in read_entry_changes$",
+  # openidconnect refuses an ID token with more than one audience before this check runs.
+  "crates/core/src/auth.rs:.*:(42|75): replace (> with <|!= with ==) in AuthSession::finish_code_exchange$",
+  # Keep dead entries in the session lock map longer, which only uses more memory.
+  "crates/core/src/auth.rs:.*replace > with >= in shared_session_lock$",
+  # Flush a directory to disk, which tests cannot observe without cutting the power.
+  "crates/core/src/offline.rs:.*replace sync_dir -> io::Result<\\(\\)> with Ok\\(\\(\\)\\)$",
+  "crates/core/src/erase.rs:.*replace sync_directory -> Result<\\(\\), EraseError> with Ok\\(\\(\\)\\)$",
+  # Differ only when removing the erasure marker fails while flushing its directory succeeds.
+  "crates/core/src/erase.rs:.*replace \\|\\| with && in Obligation::finish$",
+  # A clip at exactly the byte limit never has an invalid size, so only the larger ones reach this guard.
+  "crates/core/src/types.rs:.*replace > with >= in EntryAudioCheck::of$",
+  # Differ only when a backoff deadline is this very instant.
+  "crates/core/src/sync.rs:.*replace < with <= in SyncEngine::(check_admission|remaining_backoff_secs)$",
+  # Keep dead entries in the drain lock map longer, which only uses more memory.
+  "crates/core/src/sync.rs:.*replace > with >= in lock_for_store$",
+  # Choose whether to log a drained deletion batch, with no other effect.
+  "backend/src/photo_store.rs:.*in PhotoStore::run_deletion_worker$",
+  # cargo-mutants 27.1 tests a deleted struct field whatever these patterns say,
+  # so a run still reports the next two as missed.
+  # Fetch every remaining row and cut the page to the same length afterwards.
+  "backend/src/db.rs:.*delete field limit from struct EntryFilter expression in entry_page$",
+  # The map page shows only the notes with a location whichever notes it is given.
+  "backend/src/web.rs:.*delete field has_location from struct EntryPageQuery expression in owned_map$",
+]

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from theme/tokens.json via `bun run theme:sync`. Do not edit by hand. -->
+<resources>
+    <color name="fieldlog_canvas">#F8F8EF</color>
+</resources>

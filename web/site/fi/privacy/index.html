@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Miten muistikirja tallentaa merkinnät, kuvat ja sijainnit sekä mitä tapahtuu, kun poistat tilisi.">
+  <meta name="theme-color" content="#f8f8ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101c1a" media="(prefers-color-scheme: dark)">
+  <link rel="alternate" hreflang="en" href="/privacy/">
+  <link rel="alternate" hreflang="fi" href="/fi/privacy/">
+  <title>Tietosuojaseloste — Fieldlog</title>
+  <link rel="icon" href="/assets/fieldlog-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/theme.css?v=2">
+  <link rel="stylesheet" href="/assets/site.css?v=3">
+  <script src="/assets/theme.js"></script>
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
+  <header class="masthead">
+    <div class="site-width masthead-inner">
+      <a class="wordmark" href="/fi/">
+        <img src="/assets/fieldlog-icon.svg" alt="" width="40" height="40">
+        <span>Fieldlog</span>
+      </a>
+      <nav class="site-nav" aria-label="Päävalikko">
+        <a href="/fi/#features">Ominaisuudet</a>
+        <a href="/fi/support/">Tuki</a>
+        <a class="nav-availability" href="/fi/#availability">Saatavuus <span aria-hidden="true">↘</span></a>
+        <!-- signed-in-nav -->
+        <!-- fieldlog:account-nav Tili -->
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-picker" role="group" aria-label="Kieli">
+          <span class="lang-option" aria-current="true" lang="fi">FI</span>
+          <a class="lang-option" href="/privacy/" lang="en" hreflang="en" aria-label="Switch language to English">EN</a>
+        </div>
+        <button class="theme-button" type="button" data-theme-toggle data-label-dark="Vaihda tummaan teemaan" data-label-light="Vaihda vaaleaan teemaan" aria-label="Vaihda tummaan teemaan" hidden>
+          <svg class="theme-icon theme-icon-moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="theme-icon theme-icon-sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-width document" id="main" tabindex="-1">
+    <header class="document-header">
+      <h1>Tietosuojaseloste</h1>
+      <p class="document-lede">Merkintöjesi tallennuspaikka riippuu siitä, käytätkö laitteen omaa muistikirjaa vai synkronoitko tilille.</p>
+      <aside class="demo-note" aria-labelledby="demo-note-title">
+        <p class="eyebrow" id="demo-note-title">Demosisältöä</p>
+        <p>Fieldlog on tekninen demo, jolla ei ole ylläpidettyä palvelua eikä sovelluskauppajulkaisua.
+          Tämä sivu näyttää, miten oikean sovelluksen staattinen sivusto ja sen lokalisointi rakennetaan.</p>
+      </aside>
+    </header>
+    <div class="document-body">
+      <section>
+        <h2>Demoympäristö</h2>
+        <p>Fieldlog on tekninen demosovellus. Käytä esimerkkimerkintöjä, -kuvia ja -koordinaatteja ajaessasi tai esitellessäsi sovellusta.</p>
+      </section>
+      <section>
+        <h2>Tämä verkkosivusto</h2>
+        <p>Et syötä merkintöjä näille staattisille sivuille.
+          Verkkomuistikirja käyttää evästeitä kirjautumiseen, istunnon ylläpitoon sekä valitun kielen ja aikavyöhykkeen muistamiseen.
+          Kirjautumisesta vastaa määritetty OpenID Connect -tunnistuspalvelu.</p>
+      </section>
+      <section>
+        <h2>Laitteellasi ja tililläsi</h2>
+        <p>Jos jatkat ilman tiliä, tallennetut merkinnät säilyvät laitteen muistikirjassa.
+          Kirjautuminen ei siirrä laitteen merkintöjä automaattisesti. Asetuksissa voit päättää, säilytätkö ne laitteella vai siirrätkö ne kuvineen, äänileikkeineen ja koordinaatteineen näytetylle tilille.
+          Keskeneräiset luonnokset jäävät laitteelle.</p>
+        <p>Kun merkintä synkronoituu, voit avata sen toisella laitteella tai samalle tilille kirjautuneessa verkkomuistikirjassa.
+          Synkronointi ei ole varmuuskopio. Säilytä erillinen kopio kaikesta tärkeästä.</p>
+        <p>Jos valitset kehitysversiossa erillisen kehitystilan, merkinnät menevät paikalliselle yhteiselle kehitystilille.
+          Käytä kehitystilassa vain esimerkkidataa.</p>
+      </section>
+      <section>
+        <h2>Valinnaiset kuvat ja kartat</h2>
+        <p>Merkintä ei vaadi kuvaa tai sijaintia. Kuvista poistetaan EXIF- ja GPS-metatiedot ennen tallennusta.
+          Sovellukset, joissa kartat ovat käytössä, lataavat ne automaattisesti, kun avaat Kartta-välilehden tai sijainnin sisältävän merkinnän, ellet poista tätä käytöstä asetuksissa.
+          Verkkomuistikirja lataa OpenStreetMapin karttatiilet, kun avaat sen karttasivun.
+          Kun kartta latautuu, karttapalveluntarjoaja voi vastaanottaa näytettävän alueen sekä verkkotietoja, kuten IP-osoitteesi.
+          Tallennettujen koordinaattien katselu ei vaadi taustakartan lataamista.</p>
+      </section>
+      <section>
+        <h2>Tilin poistaminen</h2>
+        <p>Palvelussa, jossa kirjautuminen on käytössä, voit käyttää
+          <!-- fieldlog:account-delete -->tilin poistosivua verkossa<!-- /fieldlog:account-delete --> tai sovelluksen tiliasetuksia.
+          Poisto poistaa tilin sekä synkronoidut merkinnät, koordinaatit, kuvat ja äänileikkeet palvelusta välittömästi uuden tunnistautumisen jälkeen.
+          Palvelu säilyttää poistomerkinnän tunnistuspalvelun käyttäjätunnisteesta, jotta vanha kirjautumistunniste ei voi luoda tiliä uudelleen.
+          Tämä ei poista synkronoimattomia tiedostoja muilta verkon ulkopuolisilta laitteilta.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-width footer-inner">
+      <a class="wordmark" href="/fi/">
+        <img src="/assets/fieldlog-icon.svg" alt="" width="32" height="32">
+        <span>Fieldlog</span>
+      </a>
+      <p>Taskukokoinen maastomuistikirja ulkoiluun.</p>
+      <nav class="footer-nav" aria-label="Alatunniste">
+        <a href="/fi/privacy/" aria-current="page">Tietosuoja</a>
+        <a href="/fi/terms/">Käyttöehdot</a>
+        <a href="/fi/support/">Tuki</a>
+        <div class="footer-lang" role="group" aria-label="Kieli">
+          <span class="footer-lang-label">Kieli:</span>
+          <span class="footer-lang-current" aria-current="true" lang="fi">Suomi</span>
+          <span aria-hidden="true">/</span>
+          <a href="/privacy/" lang="en" hreflang="en">English</a>
+        </div>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "New note in ${applicationName}" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uusi merkintä sovelluksessa ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

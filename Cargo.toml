@@ -1,0 +1,110 @@
+[workspace]
+resolver = "3"
+members = ["backend", "crates/api-types", "crates/core", "crates/service-runtime", "crates/uniffi-bindgen", "crates/web-common", "crates/xtask", "web"]
+default-members = ["backend", "crates/api-types", "crates/core", "crates/service-runtime", "crates/web-common"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/NitorCreations/rust-uniffi-fullstack-demo"
+publish = false
+# Remember to update infra/backend.Dockerfile too if this changes.
+rust-version = "1.100"
+
+[workspace.dependencies]
+api-types = { path = "crates/api-types" }
+fieldlog-core = { path = "crates/core" }
+fieldlog-service-runtime = { path = "crates/service-runtime" }
+fieldlog-web = { path = "web" }
+fieldlog-web-common = { path = "crates/web-common" }
+
+anyhow = "1.0.105"
+askama = { version = "0.16.1", default-features = false, features = ["derive", "std"] }
+async-trait = "0.1.92"
+aws-lc-rs = "1.20.0"
+axum = { version = "0.8.9", features = ["macros"] }
+base64 = { version = "0.23.1", default-features = false, features = ["std"] }
+bytes = "1.12.2"
+clap = { version = "4.6.10", features = ["derive"] }
+cli-tools-xtask = { git = "https://github.com/Esgrove/cli-tools"}
+futures-util = { version = "0.3.34", default-features = false }
+getrandom = "0.4"
+jiff = { version = "1.1.1", default-features = false, features = ["serde", "std"] }
+jiff-sqlx = { version = "1.0.0", features = ["postgres"] }
+jsonwebtoken = { version = "12.0.0", default-features = false, features = ["aws_lc_rs"] }
+multer = "3.1.0"
+openidconnect = { version = "4.1", default-features = false }
+opentelemetry = { version = "0.33.1", default-features = false, features = ["metrics"] }
+opentelemetry_sdk = { version = "0.33.1", default-features = false, features = ["metrics", "internal-logs"] }
+opentelemetry-otlp = { version = "0.33.1", default-features = false, features = ["grpc-tonic", "metrics", "internal-logs", "tls-ring", "tls-roots"] }
+opentelemetry-prometheus = "0.33.1"
+oxiarc-jpeg = { version = "0.4.2", default-features = false }
+prometheus = "0.14.0"
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+proptest-state-machine = "0.9.0"
+rcgen = { version = "0.14.12", default-features = false, features = ["aws_lc_rs", "pem"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "multipart", "rustls"] }
+serde = { version = "1.0.230", features = ["derive"] }
+# `float_roundtrip` makes decoding a number exact, so coordinates are unchanged by a JSON round trip.
+serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
+sha2 = "0.11.3"
+sqlx = { version = "0.9.1", default-features = false, features = ["macros", "migrate", "postgres", "runtime-tokio", "tls-rustls-aws-lc-rs", "uuid"] }
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+tokio = { version = "1.54.2", default-features = false }
+tokio-rustls = "0.26.6"
+tokio-util = { version = "0.7", features = ["io"] }
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = ["cors"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+uniffi = "0.33.0"
+url = { version = "2.5.9", features = ["serde"] }
+utoipa = { version = "6.0.0", features = ["uuid"] }
+utoipa-redoc = { version = "7.0.0", features = ["axum"] }
+utoipa-scalar = { version = "0.4.0", features = ["axum"] }
+utoipa-swagger-ui = { version = "10.0.2", default-features = false, features = ["axum", "vendored"] }
+uuid = { version = "1.29.3", features = ["serde", "v4", "v7"] }
+webpki-root-certs = "1.0.12"
+
+[profile.release]
+lto = true
+codegen-units = 1
+# Keep the symbol table so production backtraces show function names.
+strip = "debuginfo"
+
+# Mobile release builds: smaller binaries, panics abort instead of unwinding across FFI.
+[profile.release-mobile]
+inherits = "release"
+opt-level = "z"
+panic = "abort"
+strip = true
+
+# Mutation testing (scripts/mutants.sh) rebuilds the tests for every mutant, so skip debug info.
+[profile.mutants]
+inherits = "test"
+debug = "none"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+allow_attributes_without_reason = "deny"
+arithmetic_side_effects = "deny"
+cast_possible_wrap = "deny"
+enum_glob_use = "deny"
+exit = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"
+missing_errors_doc = "deny"
+panic = "deny"
+panic_in_result_fn = "deny"
+string_slice = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+unwrap_used = "deny"
+nursery = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }

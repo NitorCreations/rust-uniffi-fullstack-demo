@@ -1,0 +1,36 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "New Note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uusi merkintä"
+          }
+        }
+      }
+    },
+    "Opens the editor for a new note." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa uuden merkinnän muokkaimen."
+          }
+        }
+      }
+    },
+    "Write a note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjoita merkintä"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

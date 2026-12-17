@@ -1,0 +1,31 @@
+[package]
+name = "fieldlog-web-common"
+description = "Shared HTTP language negotiation, cookie helpers, and static assets for Fieldlog web services"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "fieldlog_web_common"
+path = "src/lib.rs"
+
+[features]
+default = []
+reqwest = ["dep:reqwest", "dep:thiserror"]
+tokens = ["dep:base64", "dep:getrandom"]
+
+[dependencies]
+axum.workspace = true
+base64 = { workspace = true, optional = true }
+getrandom = { workspace = true, optional = true }
+reqwest = { workspace = true, optional = true }
+thiserror = { workspace = true, optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt"] }
+
+[lints]
+workspace = true

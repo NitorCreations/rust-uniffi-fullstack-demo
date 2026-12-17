@@ -1,0 +1,21 @@
+[package]
+name = "uniffi-bindgen"
+description = "Pinned uniffi-bindgen CLI, so generated bindings always match the uniffi version of the core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+build = "../../build.rs"
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true }
+uniffi = { workspace = true, features = ["cli"] }
+
+[lints]
+workspace = true

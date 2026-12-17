@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE entries SET deleted_at = NULL, revision = revision + 1, updated_at = now(), change_xid = pg_current_xact_id()\n         WHERE id = $1 AND owner_id = $2 AND deleted_at > now() - make_interval(secs => $3::int)\n         RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "entries",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "87501eced810dd2d1c0f38bd33892f4e70fdb94724447cdfad22ab615edb828f"
+}

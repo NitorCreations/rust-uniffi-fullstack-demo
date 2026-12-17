@@ -1,0 +1,62 @@
+<div id="notes-summary" data-notes-summary aria-live="polite" tabindex="-1"{% if !since.is_empty() %} data-since="{{ since }}"{% endif %}>
+  <div class="result-bar">
+    <p class="result-count">{{ result_count }}</p>
+    {% if !query.is_empty() %}
+      <a class="clear-search" data-clear-search href="/notes">{{ copy.search_clear }}</a>
+    {% endif %}
+  </div>
+  {% if sections.is_empty() %}
+    {% if !query.is_empty() %}
+      <div class="panel"><p>{{ copy.empty_search_prefix }} <a data-clear-search href="/notes">{{ copy.empty_search_clear }}</a>.</p></div>
+    {% else %}
+      <div class="panel"><p>{{ copy.empty_notebook }}</p></div>
+    {% endif %}
+  {% endif %}
+</div>
+<ul class="note-list">
+  {% for section in sections %}
+    {% if let Some(heading) = section.heading %}
+      <li id="{{ section.id }}" class="note-section"><h2>{{ heading }}</h2></li>
+    {% endif %}
+    {% for note in section.notes %}
+      <li id="note-{{ note.entry.id }}">
+        <a class="note-card" href="/notes/{{ note.entry.id }}">
+          <span class="note-meta-row">
+            <time class="note-meta" datetime="{{ note.iso_date }}">{{ note.date }}</time>
+            {% if !note.entry.photos.is_empty() || note.entry.audio.is_some() || note.coordinates.is_some() %}
+              <span class="note-badges">
+                {% if !note.entry.photos.is_empty() %}<span class="note-badge">{{ copy.badge_photo }}</span>{% endif %}
+                {% if note.entry.audio.is_some() %}<span class="note-badge">{{ copy.badge_audio }}</span>{% endif %}
+                {% if note.coordinates.is_some() %}<span class="note-badge">{{ copy.badge_location }}</span>{% endif %}
+              </span>
+            {% endif %}
+          </span>
+          <span class="note-title">{{ note.entry.title }}</span>
+          {% if let Some(text) = note.excerpt() %}<span class="note-excerpt">{{ text }}</span>{% endif %}
+          {% if !note.entry.tags.is_empty() %}
+            <span class="tag-list">{% for tag in note.entry.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</span>
+          {% endif %}
+          <span class="note-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    {% endfor %}
+  {% endfor %}
+</ul>
+<div id="pagination-actions" class="pagination-actions"{% if next.is_none() && !paginated %} hidden{% endif %}>
+    {% if let Some(offset) = next %}
+      <form class="pagination-form" data-pagination-form method="post" action="/notes" autocomplete="off" hx-post="/notes"
+            hx-target="#results .note-list" hx-select=".note-list > li" hx-swap="beforeend"
+            hx-select-oob="#notes-summary,#pagination-actions"
+            hx-sync="#note-search:replace" hx-indicator="#searching" hx-disabled-elt="find button[type='submit']" hx-request='{"timeout":8000}'>
+        <input type="hidden" name="offset" value="{{ offset }}">
+        <input type="hidden" name="q" value="{{ query }}">
+        <input type="hidden" name="filter" value="{{ filter }}">
+        <input type="hidden" name="tag" value="{{ tag }}">
+        <input type="hidden" name="sort" value="{{ sort }}">
+        <button class="button secondary" type="submit">{{ more_label }}</button>
+      </form>
+    {% endif %}
+    {% if paginated %}
+      <a class="button secondary" href="/notes">{{ copy.back_to_newest }}</a>
+    {% endif %}
+</div>

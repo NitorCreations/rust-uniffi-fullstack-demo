@@ -1,0 +1,185 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id AS \"id!\", revision AS \"revision!\", title AS \"title!\", note, created_at AS \"created_at!: _\", observed_at AS \"observed_at!: _\", latitude, longitude, photo_ids AS \"photo_ids!\", photo_sizes AS \"photo_sizes!\", audio_id, audio_size, audio_duration_ms, tags AS \"tags!\"\n           FROM entry_rows WHERE id = $1 AND owner_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "revision!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "revision"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "title!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "note"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "created_at!: _",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "observed_at!: _",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "observed_at"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "latitude",
+        "type_info": "Float8",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "latitude"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "longitude",
+        "type_info": "Float8",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "longitude"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "photo_ids!",
+        "type_info": "UuidArray",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "photo_ids"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "photo_sizes!",
+        "type_info": "Int4Array",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "photo_sizes"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "audio_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "audio_id"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "audio_size",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "audio_size"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "audio_duration_ms",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "audio_duration_ms"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "tags!",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "entry_rows",
+            "name": "tags"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "0b498e152406c1986e0eed52e9bda9f4e3af39aeec6f01b8bafec566bdce3005"
+}

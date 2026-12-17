@@ -1,0 +1,35 @@
+{#- Photo and location fields shared by the new and edit note forms. -#}
+    <input type="hidden" name="latitude" value="{% if let Some(lat) = latitude %}{{ lat }}{% endif %}" data-location-lat>
+    <input type="hidden" name="longitude" value="{% if let Some(lon) = longitude %}{{ lon }}{% endif %}" data-location-lon>
+    <div class="field-group">
+      <label for="photo">{{ photo_label }}</label>
+      <input id="photo" name="photo" type="file" accept="image/*" multiple
+             aria-describedby="photo-status"
+             data-photo-input
+             data-max-bytes="{{ photo_max_bytes }}"
+             data-max-dimension="{{ photo_max_dimension }}"
+             data-max-photos="{{ max_new_photos }}"
+             data-hint-label="{{ copy.field_photo_hint }}"
+             data-preparing-label="{{ copy.photo_preparing }}"
+             data-ready-label="{{ copy.photo_ready }}"
+             data-error-label="{{ copy.photo_prepare_error }}"
+             data-too-large-label="{{ copy.photo_too_large_error }}"
+             data-too-many-label="{{ copy.validation_invalid_photo_list }}"
+             data-preview-label="{{ copy.photo_preview_alt }}"
+             data-remove-label="{{ copy.remove_photo }}">
+      <p id="photo-status" class="field-hint" data-photo-status aria-live="polite">{{ copy.field_photo_hint }}</p>
+      <ul class="photo-grid photo-previews" data-photo-previews hidden></ul>
+    </div>
+    <div class="field-group js-only" data-location-control
+         data-decimal-separator="{{ copy.decimal_separator }}"
+         data-requesting-label="{{ copy.location_requesting }}"
+         data-denied-label="{{ copy.location_denied }}"
+         data-unavailable-label="{{ copy.location_unavailable }}"
+         hidden>
+      <span class="field-label">{{ copy.field_location }}</span>
+      <div class="location-picker">
+        <button class="button secondary small" type="button" data-location-request>{{ copy.add_current_location }}</button>
+        <button class="button secondary small" type="button" data-location-clear {% if coordinates.is_none() %}hidden{% endif %}>{{ copy.remove_location }}</button>
+      </div>
+      <p class="field-hint location-value" data-location-display aria-live="polite">{% if let Some(coords) = coordinates %}{{ coords }}{% endif %}</p>
+    </div>

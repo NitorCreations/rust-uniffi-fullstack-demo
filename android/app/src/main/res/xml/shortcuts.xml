@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher's long-press shortcut that opens the new-note editor. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_new_note"
+        android:shortcutId="new_note"
+        android:shortcutLongLabel="@string/new_note_shortcut_long"
+        android:shortcutShortLabel="@string/new_note_shortcut">
+        <intent
+            android:action="dev.fieldlog.app.action.NEW_NOTE"
+            android:targetClass="dev.fieldlog.app.MainActivity"
+            android:targetPackage="@string/shortcut_target_package" />
+    </shortcut>
+</shortcuts>

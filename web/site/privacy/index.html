@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="How the notebook stores notes, photos, and locations, and what happens when you delete your account.">
+  <meta name="theme-color" content="#f8f8ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101c1a" media="(prefers-color-scheme: dark)">
+  <link rel="alternate" hreflang="en" href="/privacy/">
+  <link rel="alternate" hreflang="fi" href="/fi/privacy/">
+  <title>Privacy notice — Fieldlog</title>
+  <link rel="icon" href="/assets/fieldlog-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/theme.css?v=2">
+  <link rel="stylesheet" href="/assets/site.css?v=3">
+  <script src="/assets/theme.js"></script>
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="site-width masthead-inner">
+      <a class="wordmark" href="/">
+        <img src="/assets/fieldlog-icon.svg" alt="" width="40" height="40">
+        <span>Fieldlog</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/support/">Support</a>
+        <a class="nav-availability" href="/#availability">Availability <span aria-hidden="true">↘</span></a>
+        <!-- signed-in-nav -->
+        <!-- fieldlog:account-nav Account -->
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-picker" role="group" aria-label="Language">
+          <a class="lang-option" href="/fi/privacy/" lang="fi" hreflang="fi" aria-label="Vaihda kieleksi suomi">FI</a>
+          <span class="lang-option" aria-current="true" lang="en">EN</span>
+        </div>
+        <button class="theme-button" type="button" data-theme-toggle data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme" hidden>
+          <svg class="theme-icon theme-icon-moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="theme-icon theme-icon-sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-width document" id="main" tabindex="-1">
+    <header class="document-header">
+      <h1>Privacy notice</h1>
+      <p class="document-lede">Where your notes are stored depends on whether you use the device notebook or sync to an account.</p>
+      <aside class="demo-note" aria-labelledby="demo-note-title">
+        <p class="eyebrow" id="demo-note-title">Demo content</p>
+        <p>Fieldlog is a technical demo with no hosted service or app store release.
+          This page shows how the static site and its localization are set up for a real app.</p>
+      </aside>
+    </header>
+    <div class="document-body">
+      <section>
+        <h2>Demo environment</h2>
+        <p>Fieldlog is a technical demo application. Use sample notes, photos, and coordinates when running or presenting it.</p>
+      </section>
+      <section>
+        <h2>This website</h2>
+        <p>You do not enter notes on these static pages.
+          The web notebook uses cookies to sign you in, keep your session, and remember your language choice and time zone.
+          Sign-in is handled by the configured OpenID Connect provider.</p>
+      </section>
+      <section>
+        <h2>On your device and in your account</h2>
+        <p>If you continue without an account, saved notes stay in the device notebook.
+          Signing in does not move device notes automatically. In Settings you can choose to keep them on the device or move them, including their photos, audio clips, and coordinates, to the account shown.
+          Unfinished drafts stay on the device.</p>
+        <p>Once a note syncs, you can open it on another device or in the web notebook signed in to the same account.
+          Sync is not a backup. Keep a separate copy of anything you want to keep.</p>
+        <p>If you choose the separate development mode in a debug build, notes go to a shared local development account.
+          Use only sample data in that mode.</p>
+      </section>
+      <section>
+        <h2>Optional photos and maps</h2>
+        <p>A note does not need a photo or location. Photos have EXIF and GPS metadata stripped before they are stored.
+          Apps built with maps enabled load them automatically when you open the Map tab or a note with a location, unless you turn this off in Settings.
+          The web notebook loads OpenStreetMap tiles when you open its map page.
+          When a map loads, the map provider can receive the area shown and network information such as your IP address.
+          Viewing saved coordinates does not require loading a basemap.</p>
+      </section>
+      <section>
+        <h2>Deleting your account</h2>
+        <p>On a deployment with sign-in enabled, use the
+          <!-- fieldlog:account-delete -->web deletion page<!-- /fieldlog:account-delete --> or account settings in the mobile app.
+          Deletion removes the account and its synced notes, coordinates, photos, and audio clips from the service immediately
+          after fresh reauthentication.
+          The service retains a tombstone for the provider identifier to prevent an old token from recreating the account.
+          This does not erase unsynced files on other offline devices.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-width footer-inner">
+      <a class="wordmark" href="/">
+        <img src="/assets/fieldlog-icon.svg" alt="" width="32" height="32">
+        <span>Fieldlog</span>
+      </a>
+      <p>A pocket notebook for the outdoors.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/privacy/" aria-current="page">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/support/">Support</a>
+        <div class="footer-lang" role="group" aria-label="Language">
+          <span class="footer-lang-label">Language:</span>
+          <a href="/fi/privacy/" lang="fi" hreflang="fi">Suomi</a>
+          <span aria-hidden="true">/</span>
+          <span class="footer-lang-current" aria-current="true" lang="en">English</span>
+        </div>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

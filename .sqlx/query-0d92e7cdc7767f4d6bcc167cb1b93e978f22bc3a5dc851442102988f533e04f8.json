@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT account_id FROM account_identities WHERE issuer = $1 AND subject = $2\n         AND NOT EXISTS (SELECT 1 FROM deleted_identities WHERE issuer = $1 AND subject = $2)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "account_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "account_identities",
+            "name": "account_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "0d92e7cdc7767f4d6bcc167cb1b93e978f22bc3a5dc851442102988f533e04f8"
+}

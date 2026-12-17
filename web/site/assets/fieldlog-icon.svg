@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="canopy" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108">
+      <stop offset="0" stop-color="#207865"/>
+      <stop offset="1" stop-color="#0B3434"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" fill="url(#canopy)"/>
+  <g fill="none" stroke="#B6F1C6" stroke-width="0.85" stroke-opacity="0.2">
+    <path d="M63 -4 C65 20 85 11 89 29 S88 50 112 57 M72 -4 C73 15 91 8 96 26 S94 42 112 48 M81 -4 C83 9 98 7 102 23 S100 35 112 39"/>
+    <path d="M-4 58 C12 55 18 63 17 76 S21 99 42 112 M-4 66 C7 63 11 70 10 80 S14 100 32 112 M-4 74 C2 72 5 78 4 85 S9 103 21 112"/>
+  </g>
+  <g id="notebook" transform="translate(54 53.1) scale(1.5) translate(-54 -54)">
+    <rect x="32" y="29" width="44" height="56" rx="8" fill="#092D2C" fill-opacity="0.68"/>
+    <rect x="32" y="25" width="44" height="56" rx="8" fill="#F5F4DE"/>
+    <path d="M40 25 H42 V81 H40 C35.6 81 32 77.4 32 73 V33 C32 28.6 35.6 25 40 25 Z" fill="#83D8AE"/>
+    <path d="M57 56 V50" stroke="#16574A" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M57 51 C57 43 62 37 71 36 C71 44 66 50 57 51 Z" fill="#228166"/>
+    <path d="M57 52 C49 52 45 47 45 41 C52 41 57 45 57 52 Z" fill="#53AD84"/>
+    <path d="M49 64 H67 M49 71 H62" fill="none" stroke="#3D7167" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

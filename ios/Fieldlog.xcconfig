@@ -1,0 +1,8 @@
+// Keep the slashes separate in source so Xcode does not parse them as a comment.
+FIELDLOG_HTTP_PREFIX = http:/$()/
+
+FIELDLOG_NATIVE_DEBUG_SCHEME = dev.fieldlog.ios-debug
+#include? "Frameworks/NativeClient.xcconfig"
+
+// Set DEVELOPMENT_TEAM in the local file to sign builds for an iPhone.
+#include? "Fieldlog.local.xcconfig"

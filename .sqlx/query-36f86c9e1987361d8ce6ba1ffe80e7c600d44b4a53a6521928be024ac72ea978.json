@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO web_deletion_receipts (token_hash, issuer, subject, expires_at)\n         VALUES ($1, $2, $3, CASE WHEN $4 THEN now() + interval '1 day' END)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Bytea",
+        "Text",
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "36f86c9e1987361d8ce6ba1ffe80e7c600d44b4a53a6521928be024ac72ea978"
+}

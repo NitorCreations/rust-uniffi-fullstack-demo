@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ copy.account_page_title }}{% endblock %}
+{% block account_current %}aria-current="page"{% endblock %}
+{% block content %}
+  <h1>{{ copy.account_heading }}</h1>
+  <section class="panel account-section">
+    {% if let Some(profile_url) = profile_url %}
+    <h2>{{ copy.account_profile_heading }}</h2>
+    <p><a href="{{ profile_url }}">{{ copy.account_manage_profile }}</a></p>
+    {% else %}
+    <h2>{{ copy.account_session_heading }}</h2>
+    {% endif %}
+    <p>{{ copy.account_sign_out_help }}</p>
+    <form class="form-actions" method="post" action="/auth/logout">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="button" type="submit">{{ copy.account_sign_out }}</button>
+    </form>
+  </section>
+  <section class="panel account-section">
+    <h2>{{ copy.account_delete_heading }}</h2>
+    <p>{{ copy.account_delete_help }}</p>
+    <form class="form-actions" method="post" action="/account/delete/reauth">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="button secondary" type="submit">{{ copy.account_delete_verify }}</button>
+    </form>
+  </section>
+{% endblock %}

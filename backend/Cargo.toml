@@ -1,0 +1,77 @@
+[package]
+name = "backend"
+description = "Fieldlog REST API: axum + Postgres"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+build = "../build.rs"
+
+[lib]
+name = "backend"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fieldlog-backend"
+path = "src/main.rs"
+
+[features]
+default = ["docs", "local-dev"]
+docs = ["dep:utoipa-redoc", "dep:utoipa-scalar", "dep:utoipa-swagger-ui"]
+# Exposes otherwise private parsers and validators to the targets in fuzz/.
+fuzzing = []
+local-dev = ["fieldlog-web/local-dev"]
+
+[dependencies]
+anyhow.workspace = true
+api-types = { workspace = true, features = ["openapi"] }
+aws-lc-rs.workspace = true
+axum.workspace = true
+base64.workspace = true
+clap.workspace = true
+fieldlog-service-runtime.workspace = true
+fieldlog-web = { workspace = true, default-features = false }
+fieldlog-web-common = { workspace = true, features = ["reqwest", "tokens"] }
+futures-util.workspace = true
+jiff.workspace = true
+jiff-sqlx.workspace = true
+jsonwebtoken.workspace = true
+multer.workspace = true
+openidconnect.workspace = true
+opentelemetry.workspace = true
+opentelemetry-otlp.workspace = true
+opentelemetry-prometheus.workspace = true
+opentelemetry_sdk.workspace = true
+oxiarc-jpeg.workspace = true
+prometheus.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["fs", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-rustls.workspace = true
+tokio-util.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber = { workspace = true, features = ["json"] }
+url.workspace = true
+utoipa.workspace = true
+utoipa-redoc = { workspace = true, optional = true }
+utoipa-scalar = { workspace = true, optional = true }
+utoipa-swagger-ui = { workspace = true, optional = true }
+uuid.workspace = true
+
+[dev-dependencies]
+fieldlog-core.workspace = true
+proptest.workspace = true
+rcgen.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+tower.workspace = true
+
+[lints]
+workspace = true

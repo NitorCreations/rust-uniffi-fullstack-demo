@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO entries (id, owner_id, title, note, created_at)\n         SELECT uuidv7(), $1,\n                CASE WHEN n <= 54 THEN 'Lichen ' || n WHEN n = 55 THEN 'Rock' ELSE 'Moss ' || n END,\n                CASE WHEN n = 55 THEN 'grey LICHEN on granite' END,\n                now() - make_interval(secs => n)\n         FROM generate_series(1, 60) AS n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "94ea949408464814b1d267f8ddbc5cb13eb27904f9ea45c388f7e35c0eac0765"
+}

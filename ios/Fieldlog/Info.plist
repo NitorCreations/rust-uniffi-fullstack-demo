@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string>
+        <string>fi</string>
+    </array>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>dev.fieldlog.app.quick-entry</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>fieldlog</string>
+            </array>
+        </dict>
+    </array>
+    <key>PublicSiteHost</key>
+    <string>$(FIELDLOG_PUBLIC_SITE_HOST)</string>
+    <key>FieldlogAPIBaseURL</key>
+    <string>$(FIELDLOG_API_BASE_URL)</string>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>dev.fieldlog.app.sync.refresh</string>
+        <string>dev.fieldlog.app.sync.processing</string>
+    </array>
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>fetch</string>
+        <string>processing</string>
+    </array>
+    <key>NSCameraUsageDescription</key>
+    <string>This app uses the camera when you tap Take Photo to attach a picture to this note.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>This app uses the microphone when you tap Record Audio to attach an audio clip to this note.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>This app uses your location to attach coordinates to a note. The coordinates upload with the note if it syncs.</string>
+</dict>
+</plist>

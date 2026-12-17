@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldlog Theme Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316574a'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23fffef7' font-family='system-ui,sans-serif' font-size='18' font-weight='800'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="studio-title-wrap">
+      <span class="studio-mark" aria-hidden="true">F</span>
+      <div>
+        <h1 class="studio-title">Fieldlog Theme Studio</h1>
+        <p class="studio-subtitle" id="studio-mode-badge">Loading…</p>
+      </div>
+    </div>
+
+    <div class="studio-controls">
+      <div class="segmented" role="group" aria-label="Color mode">
+        <button type="button" class="seg-btn" data-mode="light" aria-pressed="true">Light</button>
+        <button type="button" class="seg-btn" data-mode="dark" aria-pressed="false">Dark</button>
+        <button type="button" class="seg-btn" data-mode="both" aria-pressed="false">Side by side</button>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Platform filter">
+        <button type="button" class="seg-btn" data-platform="all" aria-pressed="true">All</button>
+        <button type="button" class="seg-btn" data-platform="web" aria-pressed="false">Web</button>
+        <button type="button" class="seg-btn" data-platform="ios" aria-pressed="false">iOS</button>
+        <button type="button" class="seg-btn" data-platform="android" aria-pressed="false">Android</button>
+      </div>
+
+      <div class="studio-actions">
+        <button type="button" class="studio-btn" id="btn-undo" disabled>Undo</button>
+        <button type="button" class="studio-btn" id="btn-reset" disabled>Reset</button>
+        <button type="button" class="studio-btn" id="btn-import" hidden>Import JSON</button>
+        <input type="file" id="file-import" accept="application/json,.json" hidden>
+        <button type="button" class="studio-btn" id="btn-copy">Copy JSON</button>
+        <button type="button" class="studio-btn" id="btn-download">Download JSON</button>
+        <button type="button" class="studio-btn primary" id="btn-save" hidden>Save &amp; Sync</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="studio-shell">
+    <aside class="studio-sidebar" aria-label="Color token editor">
+      <div class="sidebar-tabs" role="tablist">
+        <button type="button" class="sidebar-tab" role="tab" data-tab="tokens" aria-selected="true">Tokens</button>
+        <button type="button" class="sidebar-tab" role="tab" data-tab="contrast" aria-selected="false">
+          Contrast <span class="contrast-summary-pill" id="contrast-summary-pill">OK</span>
+        </button>
+      </div>
+
+      <div class="sidebar-mode-note" id="editing-mode-note">
+        Editing <strong>Light</strong> palette
+      </div>
+
+      <div class="sidebar-panel" id="panel-tokens"></div>
+      <div class="sidebar-panel" id="panel-contrast" hidden></div>
+    </aside>
+
+    <main class="studio-stage" id="studio-stage" aria-label="Live theme previews"></main>
+  </div>
+
+  <div class="studio-toast" id="studio-toast" role="status" aria-live="polite" hidden></div>
+  <div class="drop-overlay" id="drop-overlay" hidden>Drop <code>tokens.json</code> to load palette</div>
+
+  <template id="preview-stage-template">
+    <section class="preview-board" data-board-mode="light">
+      <div class="board-header">
+        <span class="board-mode-label">Light mode</span>
+        <span class="board-meta">Live CSS variables · Web (M3) + iOS (HIG) + Android (M3)</span>
+      </div>
+
+      <div class="preview-grid">
+        <!-- Web Notebook & Login -->
+        <article class="preview-card preview-web" data-preview-platform="web">
+          <div class="card-tag">Web Notebook &amp; Login (Material 3 CSS tokens)</div>
+          <div class="web-frame">
+            <div class="wf-header">
+              <div class="wf-brand">
+                <span class="wf-icon">F</span>
+                <span>Fieldlog</span>
+              </div>
+              <div class="wf-nav">
+                <span class="wf-link active">Notes</span>
+                <span class="wf-link">Account</span>
+                <span class="wf-pill">EN</span>
+              </div>
+            </div>
+
+            <div class="wf-body">
+              <div class="wf-search-row">
+                <input type="text" class="wf-input" value="Pine ridge" aria-label="Search preview" readonly>
+                <button type="button" class="wf-btn primary">New note</button>
+                <button type="button" class="wf-btn secondary">Filter</button>
+              </div>
+
+              <div class="wf-note-card">
+                <div class="wf-note-meta">
+                  <span>Today · 09:42</span>
+                  <span class="wf-badge">Photo</span>
+                  <span class="wf-badge">60.17° N</span>
+                </div>
+                <h3 class="wf-note-title">Morning frost along the north ridge</h3>
+                <p class="wf-note-excerpt">Clear air above the treeline; mossy granite still damp near the trail marker.</p>
+              </div>
+
+              <div class="wf-error-box">
+                Sync conflict detected on 1 draft. Review changes before overwriting.
+              </div>
+
+              <div class="wf-btn-row">
+                <button type="button" class="wf-btn primary">Save entry</button>
+                <button type="button" class="wf-btn secondary">Cancel</button>
+                <button type="button" class="wf-btn danger">Delete</button>
+              </div>
+
+              <div class="wf-login-card">
+                <div class="wf-eyebrow">Sign in</div>
+                <h4 class="wf-login-title">Continue to Fieldlog</h4>
+                <p class="wf-login-lead">Use a passkey or your account password.</p>
+                <div class="wf-login-actions">
+                  <button type="button" class="wf-btn primary full">Sign in with passkey</button>
+                  <button type="button" class="wf-btn secondary full">Use password</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Marketing Hero & Launch Banner -->
+        <article class="preview-card preview-marketing" data-preview-platform="web">
+          <div class="card-tag">Marketing Site &amp; Launch Callout</div>
+          <div class="mkt-frame">
+            <div class="mkt-hero">
+              <p class="wf-eyebrow">Offline-first field notebook</p>
+              <h2 class="mkt-h1">Notes from the field, <em>kept close.</em></h2>
+              <p class="mkt-lead">Capture observations, photos, and coordinates on iOS, Android, and the web.</p>
+              <button type="button" class="wf-btn primary">Open notebook</button>
+            </div>
+            <div class="mkt-launch">
+              <div>
+                <p class="mkt-launch-eyebrow">Cross-platform</p>
+                <h3 class="mkt-launch-title">One notebook across every device</h3>
+              </div>
+              <div class="mkt-platform-rows">
+                <div class="mkt-platform-row">
+                  <span>iOS &amp; Android</span>
+                  <span class="mkt-status">Native apps</span>
+                </div>
+                <div class="mkt-platform-row">
+                  <span>Web Notebook</span>
+                  <span class="mkt-status">Synced live</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- iOS Dummy App (Apple HIG + Fieldlog Brand Colors) -->
+        <article class="preview-card preview-mobile" data-preview-platform="ios">
+          <div class="card-tag">iOS App (Apple HIG Native + Brand Theme)</div>
+          <div class="phone-shell ios-shell">
+            <div class="ios-statusbar">
+              <span>9:41</span>
+              <span class="ios-island" aria-hidden="true"></span>
+              <span>5G 100%</span>
+            </div>
+
+            <div class="ios-navbar">
+              <span class="ios-nav-title">Fieldlog</span>
+              <span class="ios-nav-action">+ New</span>
+            </div>
+
+            <div class="ios-screen" data-ios-screen="entries">
+              <div class="ios-search-pill">Search notes</div>
+              <div class="ios-error-banner">Offline · 1 entry waiting to sync</div>
+              <div class="ios-grouped-list">
+                <div class="ios-row">
+                  <div class="ios-row-top">
+                    <span class="ios-row-title">Morning frost on north ridge</span>
+                    <span class="ios-chevron">›</span>
+                  </div>
+                  <div class="ios-row-sub">Today, 09:42 · Nuuksio</div>
+                  <div class="ios-badges">
+                    <span class="ios-badge">Photo</span>
+                    <span class="ios-badge">Location</span>
+                  </div>
+                </div>
+                <div class="ios-row">
+                  <div class="ios-row-top">
+                    <span class="ios-row-title">Spruce canopy transect #4</span>
+                    <span class="ios-chevron">›</span>
+                  </div>
+                  <div class="ios-row-sub">Yesterday · 17:15</div>
+                </div>
+              </div>
+              <div class="ios-map-card">
+                <span class="ios-map-pin">●</span>
+                <div>
+                  <div class="ios-row-title">60.2941° N, 24.5572° E</div>
+                  <div class="ios-row-sub">Pinned to entry</div>
+                </div>
+              </div>
+              <button type="button" class="ios-cta">Add field note</button>
+            </div>
+
+            <div class="ios-screen" data-ios-screen="welcome" hidden>
+              <div class="ios-welcome">
+                <div class="ios-emblem">F</div>
+                <h3 class="ios-welcome-title">Welcome to Fieldlog</h3>
+                <p class="ios-welcome-sub">Write field notes with photos and places, even without a connection.</p>
+                <button type="button" class="ios-cta">Sign in</button>
+                <button type="button" class="ios-secondary-btn">Continue without account</button>
+              </div>
+            </div>
+
+            <div class="ios-screen" data-ios-screen="settings" hidden>
+              <div class="ios-grouped-list">
+                <div class="ios-setting-row">
+                  <span>Auto-sync on Wi-Fi</span>
+                  <span class="ios-switch on"></span>
+                </div>
+                <div class="ios-setting-row">
+                  <span>Include GPS coordinates</span>
+                  <span class="ios-switch on"></span>
+                </div>
+                <div class="ios-setting-row danger">
+                  <span>Delete account</span>
+                  <span>›</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ios-tabbar" role="tablist" aria-label="iOS preview screens">
+              <button type="button" class="phone-tab active" data-ios-tab="entries">Entries</button>
+              <button type="button" class="phone-tab" data-ios-tab="welcome">Welcome</button>
+              <button type="button" class="phone-tab" data-ios-tab="settings">Settings</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Android Dummy App (Full Material 3) -->
+        <article class="preview-card preview-mobile" data-preview-platform="android">
+          <div class="card-tag">Android App (Full Material 3)</div>
+          <div class="phone-shell android-shell">
+            <div class="android-statusbar">
+              <span>9:41</span>
+              <span>LTE 98%</span>
+            </div>
+
+            <div class="m3-top-bar">
+              <span class="m3-title">Fieldlog</span>
+              <span class="m3-avatar">AL</span>
+            </div>
+
+            <div class="android-screen" data-android-screen="entries">
+              <div class="m3-search-bar">Search field notes…</div>
+              <div class="m3-chip-row">
+                <span class="m3-chip selected">All</span>
+                <span class="m3-chip secondary">With photo</span>
+                <span class="m3-chip tertiary">Mapped</span>
+              </div>
+
+              <div class="m3-card">
+                <div class="m3-card-meta">Today · 09:42</div>
+                <div class="m3-card-title">Morning frost on north ridge</div>
+                <div class="m3-card-body">Clear air above the treeline; mossy granite still damp near the trail.</div>
+              </div>
+
+              <div class="m3-error-card">
+                <strong>Sync paused</strong>
+                <span>1 conflict requires review before upload.</span>
+              </div>
+
+              <div class="m3-surface-ladder" title="Material 3 surface container elevation ladder">
+                <span class="m3-swatch lowest">Lowest</span>
+                <span class="m3-swatch low">Low</span>
+                <span class="m3-swatch default">Default</span>
+                <span class="m3-swatch high">High</span>
+                <span class="m3-swatch highest">Highest</span>
+              </div>
+
+              <div class="m3-action-row">
+                <button type="button" class="m3-btn filled">Sync now</button>
+                <button type="button" class="m3-btn tonal">Filter</button>
+                <button type="button" class="m3-btn error">Erase</button>
+              </div>
+
+              <button type="button" class="m3-fab" aria-label="New note preview">+</button>
+            </div>
+
+            <div class="android-screen" data-android-screen="editor" hidden>
+              <div class="m3-field">
+                <span class="m3-field-label">Title</span>
+                <span class="m3-field-value">North ridge birch grove</span>
+              </div>
+              <div class="m3-field multiline">
+                <span class="m3-field-label">Notes</span>
+                <span class="m3-field-value">Soil temperature 4°C, light southwest breeze.</span>
+              </div>
+              <div class="m3-error-card">
+                <strong>Draft limit</strong>
+                <span>Approaching maximum note length.</span>
+              </div>
+              <div class="m3-action-row">
+                <button type="button" class="m3-btn filled">Save</button>
+                <button type="button" class="m3-btn outlined">Discard</button>
+              </div>
+            </div>
+
+            <div class="m3-navbar" role="tablist" aria-label="Android preview screens">
+              <button type="button" class="m3-nav-item active" data-android-tab="entries">
+                <span class="m3-nav-pill">Entries</span>
+              </button>
+              <button type="button" class="m3-nav-item" data-android-tab="editor">
+                <span class="m3-nav-pill">Editor</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </template>
+
+  <!-- Replaced with embedded JSON when building standalone static HTML. -->
+  <script id="fieldlog-initial-tokens" type="application/json">null</script>
+  <script src="./studio.js"></script>
+</body>
+</html>

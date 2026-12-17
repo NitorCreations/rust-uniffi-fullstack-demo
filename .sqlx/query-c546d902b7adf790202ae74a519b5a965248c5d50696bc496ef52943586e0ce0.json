@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE photo_deletions SET next_attempt = now() + make_interval(secs => $1::int)\n         WHERE object_key = (\n             SELECT object_key FROM photo_deletions\n             WHERE next_attempt <= now()\n             ORDER BY next_attempt ASC, object_key ASC\n             LIMIT 1\n             FOR UPDATE SKIP LOCKED\n         )\n         RETURNING object_key",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "object_key",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "photo_deletions",
+            "name": "object_key"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c546d902b7adf790202ae74a519b5a965248c5d50696bc496ef52943586e0ce0"
+}

@@ -1,0 +1,5 @@
+{
+  "$schema": "./web/node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "ignorePatterns": ["web/static/htmx.min.js", "web/static/leaflet.js", "web/node_modules/**"]
+}

@@ -1,0 +1,176 @@
+# Fuzz seeds are exact input bytes, so no hook may reformat them.
+exclude: ^(\.(idea|vscode)|fuzz/seeds)/
+repos:
+  # https://prek.j178.dev/builtin/#2-explicit-builtin-repository
+  - repo: builtin
+    hooks:
+      - id: check-added-large-files
+        priority: 1
+      - id: check-case-conflict
+        priority: 1
+      - id: check-executables-have-shebangs
+        priority: 1
+      - id: check-json
+        priority: 1
+      - id: check-merge-conflict
+        priority: 1
+      - id: check-shebang-scripts-are-executable
+        priority: 1
+      - id: check-symlinks
+        priority: 1
+      - id: check-toml
+        priority: 1
+      - id: check-vcs-permalinks
+        priority: 1
+      - id: check-xml
+        priority: 1
+      - id: check-yaml
+        priority: 1
+      - id: destroyed-symlinks
+        priority: 1
+      - id: end-of-file-fixer
+        priority: 1
+      - id: mixed-line-ending
+        priority: 1
+      - id: trailing-whitespace
+        priority: 1
+
+  - repo: local
+    hooks:
+      - id: shfmt
+        name: shfmt
+        entry: shfmt -w
+        language: system
+        types: [shell]
+        exclude: ^android/gradlew$
+        priority: 1
+
+      - id: shellcheck
+        name: ShellCheck
+        entry: shellcheck -x
+        language: system
+        types: [shell]
+        exclude: ^android/gradlew$
+        priority: 2
+
+      - id: ruff-format
+        name: Python format
+        description: Run ruff format on Python files included in the commit, with the pyproject.toml settings.
+        entry: uv run --frozen ruff format --force-exclude
+        types: [python]
+        language: system
+        priority: 1
+
+      # After ruff format, because both rewrite the same Python files.
+      - id: ruff-check
+        name: Python lint
+        description: Run ruff check with fixes on Python files included in the commit.
+        entry: uv run --frozen ruff check --fix --force-exclude
+        types: [python]
+        language: system
+        priority: 2
+
+      # After ruff check, so ty inspects the formatted and lint-fixed files.
+      - id: ty-check
+        name: Python typecheck
+        description: Run ty across Python scripts with the pyproject.toml settings.
+        entry: uv run --frozen ty check --force-exclude
+        pass_filenames: false
+        files: '\.py$|^pyproject\.toml$|^uv\.lock$'
+        language: system
+        priority: 3
+
+      - id: check-localization
+        name: localization
+        description: Check that the app catalogs and static pages have matching English and Finnish text.
+        entry: uv run --script ./scripts/check-localization.py
+        pass_filenames: false
+        files: >-
+          (?x)^(
+            ios/.*\.(xcstrings|swift)$|
+            ios/.*/Info\.plist$|
+            android/app/src/main/res/(values(-fi)?/strings\.xml|resources\.properties)$|
+            web/site/.*\.html$|
+            scripts/check-localization\.py$
+          )
+        exclude: "^ios/(Fieldlog/Generated/|Frameworks/)"
+        language: system
+        priority: 2
+
+      - id: oxfmt
+        name: oxfmt
+        description: Format JavaScript and TypeScript files with oxfmt.
+        entry: ./web/node_modules/.bin/oxfmt
+        files: '\.(js|mjs|cjs|ts)$'
+        exclude: '(^web/static/(htmx\.min|leaflet)\.js$|^web/node_modules/)'
+        language: system
+        priority: 1
+
+      # After oxfmt, because oxfmt rewrites the same JS/TS files.
+      - id: oxlint
+        name: oxlint
+        description: Lint JavaScript and TypeScript files with oxlint.
+        entry: ./web/node_modules/.bin/oxlint --deny-warnings
+        files: '\.(js|mjs|cjs|ts)$'
+        exclude: '(^web/static/(htmx\.min|leaflet)\.js$|^web/node_modules/)'
+        language: system
+        priority: 2
+
+      # After oxlint, so bun check verifies types on the formatted and linted TypeScript files.
+      - id: web-typecheck
+        name: bun check
+        description: Run bun check on web TypeScript scripts.
+        entry: bun check --cwd web
+        pass_filenames: false
+        files: '^web/(scripts/.*\.ts|tsconfig\.json|package\.json|bun\.lock)$'
+        language: system
+        priority: 3
+
+      - id: rust-fmt
+        name: cargo fmt
+        entry: cargo fmt --all
+        pass_filenames: false
+        language: system
+        files: '\.rs$|(^|/)Cargo\.toml$|^\.?rustfmt\.toml$'
+        priority: 1
+
+      - id: swiftformat
+        name: SwiftFormat
+        entry: >-
+          bash -c 'if [ "$(uname -s)" = Darwin ]; then exec swiftformat "$@"; fi' swiftformat
+        language: system
+        files: '^ios/.*\.swift$'
+        exclude: "^ios/(Fieldlog/Generated/|Frameworks/)"
+        priority: 1
+
+      - id: ktlint
+        name: ktlint
+        entry: bash ./android/ktlint.sh
+        language: system
+        files: '^android/.*\.kts?$'
+        exclude: '(^android/app/src/main/java/uniffi/|(^|/)(build|\.gradle)/)'
+        priority: 1
+
+      - id: sqlx-prepare-check
+        name: check SQLx metadata against Postgres
+        entry: bash ./scripts/build-backend.sh --check
+        pass_filenames: false
+        language: system
+        files: '^(\.sqlx/|backend/.*\.(rs|sql|toml)$|crates/api-types/.*\.(rs|toml)$|Cargo\.(toml|lock)$|\.cargo/config\.toml$|scripts/build-backend\.sh$)'
+        priority: 2
+
+      - id: rust-clippy
+        name: cargo clippy
+        entry: cargo clippy --workspace --all-targets -- -Dwarnings
+        pass_filenames: false
+        language: system
+        files: '\.rs$|(^|/)Cargo\.(toml|lock)$|^\.cargo/config\.toml$|^\.?clippy\.toml$'
+        priority: 3
+
+      - id: rust-test
+        name: cargo test
+        entry: cargo test --workspace
+        pass_filenames: false
+        language: system
+        files: '\.rs$|(^|/)Cargo\.(toml|lock)$|^\.cargo/config\.toml$|^backend/schema\.sql$'
+        priority: 4

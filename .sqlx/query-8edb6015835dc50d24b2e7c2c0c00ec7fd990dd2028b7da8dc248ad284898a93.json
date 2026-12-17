@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO pending_uploads (object_key, expires_at) VALUES ($1, now() - interval '1 second'), ($2, now() + interval '1 hour')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8edb6015835dc50d24b2e7c2c0c00ec7fd990dd2028b7da8dc248ad284898a93"
+}

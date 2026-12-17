@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM web_sessions WHERE issuer = $1 AND ($2::text IS NULL OR provider_id = $2)\n           AND ($3::text IS NULL OR subject = $3) AND created_at < to_timestamp($4::bigint) + interval '1 second'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9def28eac2fbda34725a62d2c650c1baf63e4f47d72ac58719a6168b5fd2c4d7"
+}

@@ -1,0 +1,9 @@
+# Bash entry points need LF even when Git is configured to check out CRLF on Windows.
+*.sh text eol=lf
+android/gradlew text eol=lf
+
+# The local database volume is keyed by the schema file's exact contents.
+backend/schema.sql text eol=lf
+
+# The UniFFI patch matches generated Swift text exactly.
+crates/uniffi-bindgen/src/swift/*.swift text eol=lf

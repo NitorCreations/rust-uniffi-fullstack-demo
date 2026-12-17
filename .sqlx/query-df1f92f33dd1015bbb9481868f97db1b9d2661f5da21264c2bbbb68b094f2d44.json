@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE web_sessions SET reauth_at = to_timestamp($5::bigint) WHERE token_hash = $1 AND token_hash = $2\n             AND issuer = $3 AND subject = $4 AND last_seen > now() - make_interval(secs => $6::int)\n             AND created_at > now() - make_interval(secs => $7::int)\n             AND to_timestamp($5::bigint) >= now() - interval '5 minutes'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Bytea",
+        "Bytea",
+        "Text",
+        "Text",
+        "Int8",
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "df1f92f33dd1015bbb9481868f97db1b9d2661f5da21264c2bbbb68b094f2d44"
+}

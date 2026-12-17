@@ -1,0 +1,254 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT l.state_hash, l.browser_hash, l.nonce, l.verifier, l.destination, l.reauth_session,\n              l.expires_at AS \"attempt_expires_at: Timestamp\",\n              s.token_hash AS session_token, s.account_id, s.issuer AS session_issuer, s.subject AS session_subject,\n              s.provider_id, s.csrf, s.created_at AS \"session_created_at: Timestamp\",\n              s.last_seen AS \"session_last_seen: Timestamp\", s.reauth_at AS \"session_reauth_at: Timestamp\",\n              r.token_hash AS receipt_token, r.issuer AS receipt_issuer, r.subject AS receipt_subject,\n              r.expires_at AS \"receipt_expires_at: Timestamp\"\n       FROM web_login_attempts l\n       CROSS JOIN web_sessions s\n       CROSS JOIN web_deletion_receipts r\n       LIMIT 0",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state_hash",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "web_login_attempts",
+            "name": "state_hash"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "browser_hash",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "web_login_attempts",
+            "name": "browser_hash"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "nonce",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "web_login_attempts",
+            "name": "nonce"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "verifier",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "web_login_attempts",
+            "name": "verifier"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "destination",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "web_login_attempts",
+            "name": "destination"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "reauth_session",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "web_login_attempts",
+            "name": "reauth_session"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "attempt_expires_at: Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "web_login_attempts",
+            "name": "expires_at"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "session_token",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "web_sessions",
+            "name": "token_hash"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "account_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "web_sessions",
+            "name": "account_id"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "session_issuer",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "web_sessions",
+            "name": "issuer"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "session_subject",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "web_sessions",
+            "name": "subject"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "provider_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "web_sessions",
+            "name": "provider_id"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "csrf",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "web_sessions",
+            "name": "csrf"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "session_created_at: Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "web_sessions",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "session_last_seen: Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "web_sessions",
+            "name": "last_seen"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "session_reauth_at: Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "web_sessions",
+            "name": "reauth_at"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "receipt_token",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "web_deletion_receipts",
+            "name": "token_hash"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "receipt_issuer",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "web_deletion_receipts",
+            "name": "issuer"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "receipt_subject",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "web_deletion_receipts",
+            "name": "subject"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "receipt_expires_at: Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "web_deletion_receipts",
+            "name": "expires_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "f16882601fd0c98f7ce90c88257269318d78674c7f0b96fb74a90e82e922a67b"
+}

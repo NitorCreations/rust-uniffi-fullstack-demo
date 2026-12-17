@@ -1,0 +1,3585 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
+    "App Language" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sovelluksen kieli"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ulkoasu"
+          }
+        }
+      }
+    },
+    "Apply Backend URL" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ota palvelimen osoite käyttöön"
+          }
+        }
+      }
+    },
+    "Audio" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ääni"
+          }
+        }
+      }
+    },
+    "Audio clip, %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Äänileike, %@"
+          }
+        }
+      }
+    },
+    "Cancel Recording" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peruuta nauhoitus"
+          }
+        }
+      }
+    },
+    "Change the language in your device’s settings." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaihda kieli laitteen asetuksissa."
+          }
+        }
+      }
+    },
+    "Copy Error Details" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopioi virheen tiedot"
+          }
+        }
+      }
+    },
+    "Could not play this audio clip." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Äänileikettä ei voitu toistaa."
+          }
+        }
+      }
+    },
+    "Could not use this recording. Try recording again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nauhoitetta ei voitu käyttää. Yritä nauhoittaa uudelleen."
+          }
+        }
+      }
+    },
+    "Dark" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tumma"
+          }
+        }
+      }
+    },
+    "Has audio clip" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisältää äänileikkeen"
+          }
+        }
+      }
+    },
+    "Includes an audio clip" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisältää äänileikkeen"
+          }
+        }
+      }
+    },
+    "Keep saved audio clip" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytä tallennettu äänileike"
+          }
+        }
+      }
+    },
+    "Keep server audio clip" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytä palvelimen äänileike"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kieli"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaalea"
+          }
+        }
+      }
+    },
+    "Location and Maps" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijainti ja kartat"
+          }
+        }
+      }
+    },
+    "Microphone access is off. You can turn it on in Settings." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofonin käyttö on estetty. Voit sallia sen asetuksissa."
+          }
+        }
+      }
+    },
+    "New audio clip to attach" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liitettävä uusi äänileike"
+          }
+        }
+      }
+    },
+    "No audio clip" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei äänileikettä"
+          }
+        }
+      }
+    },
+    "No pending saves" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei odottavia tallennuksia"
+          }
+        }
+      }
+    },
+    "Opening microphone…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avataan mikrofonia…"
+          }
+        }
+      }
+    },
+    "Pause Audio" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keskeytä toisto"
+          }
+        }
+      }
+    },
+    "Play Audio" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toista ääni"
+          }
+        }
+      }
+    },
+    "Record Again" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nauhoita uudelleen"
+          }
+        }
+      }
+    },
+    "Record Audio" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nauhoita"
+          }
+        }
+      }
+    },
+    "Recording %@ / %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nauhoitetaan %@ / %@"
+          }
+        }
+      }
+    },
+    "Ref: %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viite: %@"
+          }
+        }
+      }
+    },
+    "Remove Audio Clip" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista äänileike"
+          }
+        }
+      }
+    },
+    "Remove saved audio clip" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista tallennettu äänileike"
+          }
+        }
+      }
+    },
+    "Restore Saved Audio Clip" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palauta tallennettu äänileike"
+          }
+        }
+      }
+    },
+    "Stop Recording" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta nauhoitus"
+          }
+        }
+      }
+    },
+    "Switch between your notes and the map" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaihda muistiinpanojen ja kartan välillä"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Järjestelmä"
+          }
+        }
+      }
+    },
+    "The microphone is unavailable. Try recording again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofoni ei ole käytettävissä. Yritä nauhoittaa uudelleen."
+          }
+        }
+      }
+    },
+    "The new recording replaces the saved audio clip when you save." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uusi nauhoite korvaa tallennetun äänileikkeen, kun tallennat muutokset."
+          }
+        }
+      }
+    },
+    "The saved audio clip is deleted when you save." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennettu äänileike poistetaan, kun tallennat muutokset."
+          }
+        }
+      }
+    },
+    "Theme" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teema"
+          }
+        }
+      }
+    },
+    "This recording is too large. Record a shorter clip." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nauhoite on liian suuri. Nauhoita lyhyempi leike."
+          }
+        }
+      }
+    },
+    "This week" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tällä viikolla"
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tänään"
+          }
+        }
+      }
+    },
+    "View" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näkymä"
+          }
+        }
+      }
+    },
+    "With audio" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Äänelliset"
+          }
+        }
+      }
+    },
+    "Yesterday" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eilen"
+          }
+        }
+      }
+    },
+    "You can record one clip of up to %lld seconds. It uploads with the note if it syncs." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voit nauhoittaa yhden enintään %lld sekunnin leikkeen. Se lähetetään merkinnän mukana synkronoinnin yhteydessä."
+          }
+        }
+      }
+    },
+    "“%@” will be deleted." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "”%@” poistetaan."
+          }
+        }
+      }
+    },
+    "“%@” will be permanently deleted." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "”%@” poistetaan pysyvästi."
+          }
+        }
+      }
+    },
+    "%@ could not finish removing this account’s local files. Try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ei voinut poistaa kaikkia tilin paikallisia tiedostoja. Yritä uudelleen."
+          }
+        }
+      }
+    },
+    "%@ could not finish secure storage cleanup. Unlock this device and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ei voinut tyhjentää suojattua tallennustilaa kokonaan. Avaa laitteen lukitus ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "%@ has deleted your account data. Deletion at the identity provider is still pending." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ on poistanut tilisi tiedot. Tilin poisto tunnistuspalvelusta on vielä kesken."
+          }
+        }
+      }
+    },
+    "%@ has not confirmed whether your account was deleted. Check again when you’re online." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ei ole saanut vahvistusta tilisi poistosta. Tarkista tilanne, kun verkkoyhteys on käytettävissä."
+          }
+        }
+      }
+    },
+    "%lld / %lld" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        }
+      }
+    },
+    "%lld change is waiting to sync when you sign in to this account again." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld change is waiting to sync when you sign in to this account again."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld changes are waiting to sync when you sign in to this account again."
+                }
+              }
+            }
+          }
+        },
+        "fi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld muutos odottaa synkronointia, kunnes kirjaudut uudelleen tälle tilille."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld muutosta odottaa synkronointia, kunnes kirjaudut uudelleen tälle tilille."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld note added to your account" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld note added to your account"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld notes added to your account"
+                }
+              }
+            }
+          }
+        },
+        "fi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld merkintä lisättiin tilillesi"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld merkintää lisättiin tilillesi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld save pending" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld save pending"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld saves pending"
+                }
+              }
+            }
+          }
+        },
+        "fi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tallennus odottaa"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tallennusta odottaa"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "A copy creates a separate note even if an earlier attempt reached the server. It keeps your queued text, location, newly attached photos and recording, not the server’s photos or audio clip." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopio luo erillisen merkinnän, vaikka aiempi tallennus olisi jo saapunut palvelimelle. Kopioon tulevat jonossa oleva teksti, sijainti, uudet liitetyt kuvat ja nauhoite, mutta ei palvelimella olevia kuvia tai äänileikettä."
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tietoja"
+          }
+        }
+      }
+    },
+    "Account" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tili"
+          }
+        }
+      }
+    },
+    "Account Deletion" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilin poisto"
+          }
+        }
+      }
+    },
+    "Account Deletion on the Web" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilin poistaminen verkossa"
+          }
+        }
+      }
+    },
+    "Account notes are locked. Sign in again to open them." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilin merkinnät on lukittu. Avaa ne kirjautumalla uudelleen."
+          }
+        }
+      }
+    },
+    "All notes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaikki merkinnät"
+          }
+        }
+      }
+    },
+    "Another change is in progress. Try again in a moment." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toinen muutos on kesken. Yritä hetken kuluttua uudelleen."
+          }
+        }
+      }
+    },
+    "Approximate location attached" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Likimääräinen sijainti liitetty"
+          }
+        }
+      }
+    },
+    "Attach a picture and where you took it." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liitä kuva ja sen ottopaikka."
+          }
+        }
+      }
+    },
+    "Attach location" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liitä sijainti"
+          }
+        }
+      }
+    },
+    "Attach location to new notes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liitä sijainti uusiin merkintöihin"
+          }
+        }
+      }
+    },
+    "Attached photo" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liitetty kuva"
+          }
+        }
+      }
+    },
+    "Backend Not Configured" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palvelinta ei ole määritetty"
+          }
+        }
+      }
+    },
+    "Backend URL" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palvelimen osoite"
+          }
+        }
+      }
+    },
+    "Based on revision %llu" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perustuu versioon %llu"
+          }
+        }
+      }
+    },
+    "Camera access is off. You can use Settings or choose a photo instead." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameran käyttöä ei ole sallittu. Voit sallia sen asetuksissa tai valita kuvan kirjastosta."
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peruuta"
+          }
+        }
+      }
+    },
+    "Cancel Photo Selection" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peruuta kuvan valinta"
+          }
+        }
+      }
+    },
+    "Check Again" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkista uudelleen"
+          }
+        }
+      }
+    },
+    "Checking account deletion…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkistetaan tilin poiston tilaa…"
+          }
+        }
+      }
+    },
+    "Choose a note from the list to view its details." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse merkintä luettelosta nähdäksesi sen tiedot."
+          }
+        }
+      }
+    },
+    "Choose from Library" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse kuvakirjastosta"
+          }
+        }
+      }
+    },
+    "Clear Filters" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyhjennä suodattimet"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sulje"
+          }
+        }
+      }
+    },
+    "Close Editor?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suljetaanko muokkain?"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jatka"
+          }
+        }
+      }
+    },
+    "Continue Without an Account" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jatka ilman tiliä"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopioitu"
+          }
+        }
+      }
+    },
+    "Copy Coordinates" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopioi koordinaatit"
+          }
+        }
+      }
+    },
+    "Could not access offline storage on this device." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laitteen paikallista tallennustilaa ei voitu käyttää."
+          }
+        }
+      }
+    },
+    "Could not restore note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintää ei voitu palauttaa"
+          }
+        }
+      }
+    },
+    "Deleted “%@”" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistettu ”%@”"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kumoa"
+          }
+        }
+      }
+    },
+    "Could not delete note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintää ei voitu poistaa"
+          }
+        }
+      }
+    },
+    "Could Not Load Notes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintöjä ei voitu ladata"
+          }
+        }
+      }
+    },
+    "Could not load the saved photo." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennettua kuvaa ei voitu ladata."
+          }
+        }
+      }
+    },
+    "Could not make this photo small enough. Try another photo." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuvaa ei voitu pienentää riittävästi. Kokeile toista kuvaa."
+          }
+        }
+      }
+    },
+    "Could not reach the server or read its response. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palvelimeen ei saatu yhteyttä tai sen vastausta ei voitu lukea. Tarkista yhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Could not read this photo. Try another photo." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuvaa ei voitu lukea. Kokeile toista kuvaa."
+          }
+        }
+      }
+    },
+    "Could not refresh notes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintöjä ei voitu päivittää"
+          }
+        }
+      }
+    },
+    "Could not save note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintää ei voitu tallentaa"
+          }
+        }
+      }
+    },
+    "Create Account" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luo tili"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista"
+          }
+        }
+      }
+    },
+    "Delete Account" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista tili"
+          }
+        }
+      }
+    },
+    "Delete Note?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistetaanko merkintä?"
+          }
+        }
+      }
+    },
+    "Delete Your Account?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistetaanko tilisi?"
+          }
+        }
+      }
+    },
+    "Deleting note…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistetaan merkintää…"
+          }
+        }
+      }
+    },
+    "Deleting your %@ account removes its notes, photos, and locations. Its drafts and unsynced changes on this device will be discarded. Your separate device notebook is not deleted." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun poistat tilisi sovelluksesta %@, myös sen merkinnät, kuvat ja sijainnit poistetaan. Tilin luonnokset ja synkronoimattomat muutokset tällä laitteella hylätään. Laitteen erillistä muistikirjaa ei poisteta."
+          }
+        }
+      }
+    },
+    "Deleting your account does not remotely erase offline copies on other devices." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilin poistaminen ei poista etänä muille laitteille tallennettuja kopioita."
+          }
+        }
+      }
+    },
+    "Deletion status is unavailable. Your account will stay closed on this device until %@ can check." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poiston tilaa ei saada selville. Tilisi pysyy suljettuna tällä laitteella, kunnes %@ voi tarkistaa asian."
+          }
+        }
+      }
+    },
+    "Developer" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kehittäjä"
+          }
+        }
+      }
+    },
+    "Developer Settings" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kehittäjäasetukset"
+          }
+        }
+      }
+    },
+    "Device notebook" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laitteen muistikirja"
+          }
+        }
+      }
+    },
+    "Discard" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hylkää"
+          }
+        }
+      }
+    },
+    "Discard Changes?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hylätäänkö muutokset?"
+          }
+        }
+      }
+    },
+    "Discard Note?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hylätäänkö merkintä?"
+          }
+        }
+      }
+    },
+    "Discard First Pending Save" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hylkää jonon ensimmäinen tallennus"
+          }
+        }
+      }
+    },
+    "Discard Pending Save?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hylätäänkö odottava tallennus?"
+          }
+        }
+      }
+    },
+    "Discard Your Queued Submission?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hylätäänkö jonossa oleva versiosi?"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valmis"
+          }
+        }
+      }
+    },
+    "Draft saved on this device" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luonnos tallennettu tälle laitteelle"
+          }
+        }
+      }
+    },
+    "Draft storage unavailable" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luonnosten tallennustila ei ole saatavilla"
+          }
+        }
+      }
+    },
+    "Drafts and pending saves stay locked until you sign in to the same account. Server notes are unchanged." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luonnokset ja odottavat tallennukset pysyvät lukittuina, kunnes kirjaudut samalle tilille. Palvelimen merkinnät säilyvät ennallaan."
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muokkaa"
+          }
+        }
+      }
+    },
+    "Edit Note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muokkaa merkintää"
+          }
+        }
+      }
+    },
+    "Edit pending" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muutos odottaa tallennusta"
+          }
+        }
+      }
+    },
+    "Enter a title that is not blank." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna otsikko, joka ei ole pelkkää tyhjää."
+          }
+        }
+      }
+    },
+    "Enter a valid HTTP or HTTPS backend URL without credentials, a query, or a fragment." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna kelvollinen palvelimen HTTP- tai HTTPS-osoite ilman kirjautumistietoja, kyselyosaa tai fragmenttia."
+          }
+        }
+      }
+    },
+    "Enter a valid HTTPS identity provider issuer URL." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna kelvollinen tunnistuspalvelun HTTPS-osoite."
+          }
+        }
+      }
+    },
+    "Note Details" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkinnän tiedot"
+          }
+        }
+      }
+    },
+    "Note Not Available" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintä ei ole saatavilla"
+          }
+        }
+      }
+    },
+    "Filter & Sort" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suodata ja järjestä"
+          }
+        }
+      }
+    },
+    "Fit Pins" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä kaikki karttamerkit"
+          }
+        }
+      }
+    },
+    "Get Location" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hae sijainti"
+          }
+        }
+      }
+    },
+    "Getting a location took too long." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijainnin haku aikakatkaistiin."
+          }
+        }
+      }
+    },
+    "Getting location…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haetaan sijaintia…"
+          }
+        }
+      }
+    },
+    "Has location" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisältää sijainnin"
+          }
+        }
+      }
+    },
+    "Has photo" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisältää kuvan"
+          }
+        }
+      }
+    },
+    "Identity issuer URL" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnistuspalvelun osoite"
+          }
+        }
+      }
+    },
+    "If there is no receipt, sign in again to the original account to resend the same deletion request." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jos pyynnöstä ei löydy kuittausta, kirjaudu uudelleen alkuperäiselle tilille lähettääksesi saman poistopyynnön uudelleen."
+          }
+        }
+      }
+    },
+    "Keep a separate notebook on this device." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pidä tällä laitteella erillistä muistikirjaa."
+          }
+        }
+      }
+    },
+    "Keep Draft & Close" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytä luonnos ja sulje"
+          }
+        }
+      }
+    },
+    "Keep Editing" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jatka muokkaamista"
+          }
+        }
+      }
+    },
+    "Keep on Device" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytä laitteella"
+          }
+        }
+      }
+    },
+    "Keep Server and Discard Submission" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytä palvelimen versio ja hylkää oma versioni"
+          }
+        }
+      }
+    },
+    "Keep Server Version" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytä palvelimen versio"
+          }
+        }
+      }
+    },
+    "Latitude" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leveysaste"
+          }
+        }
+      }
+    },
+    "Leave the backend empty to use the app’s default. Sign-in requires HTTPS and an issuer. Development mode sends notes to a shared test account. Use synthetic data on loopback only. Drafts and pending saves stay with their original account and backend." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käytä oletuspalvelinta jättämällä osoite tyhjäksi. Kirjautuminen vaatii HTTPS-yhteyden ja tunnistuspalvelun. Kehitystila lähettää merkinnät yhteiselle testitilille. Käytä vain keinotekoista aineistoa ja paikallista yhteyttä. Luonnokset ja odottavat tallennukset säilyvät alkuperäisen tilin ja palvelimen yhteydessä."
+          }
+        }
+      }
+    },
+    "Loading a map can reveal the viewed area to Apple Maps." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartan lataaminen voi paljastaa tarkastelemasi alueen Applen Kartat-palvelulle."
+          }
+        }
+      }
+    },
+    "Loading notes…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ladataan merkintöjä…"
+          }
+        }
+      }
+    },
+    "Loading photo…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ladataan kuvaa…"
+          }
+        }
+      }
+    },
+    "Location" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijainti"
+          }
+        }
+      }
+    },
+    "Location access is not allowed. You can change access in iOS Settings." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijainnin käyttöä ei ole sallittu. Voit muuttaa lupaa iOS:n asetuksissa."
+          }
+        }
+      }
+    },
+    "Location access is not allowed. You can change access in System Settings under Privacy & Security." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijainnin käyttöä ei ole sallittu. Voit muuttaa lupaa Järjestelmäasetusten kohdassa Tietosuoja ja turvallisuus."
+          }
+        }
+      }
+    },
+    "Location attached" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijainti liitetty"
+          }
+        }
+      }
+    },
+    "Location is optional. Attached coordinates upload with the note if it syncs." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijainti ei ole pakollinen. Liitetyt koordinaatit lähetetään merkinnän mukana synkronoinnin yhteydessä."
+          }
+        }
+      }
+    },
+    "Location Services are off. You can turn them on in iOS Settings." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijaintipalvelut eivät ole käytössä. Voit ottaa ne käyttöön iOS:n asetuksissa."
+          }
+        }
+      }
+    },
+    "Location Services are off. You can turn them on in System Settings under Privacy & Security." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijaintipalvelut eivät ole käytössä. Voit ottaa ne käyttöön Järjestelmäasetusten kohdassa Tietosuoja ja turvallisuus."
+          }
+        }
+      }
+    },
+    "Location: %@, %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijainti: %1$@; %2$@"
+          }
+        }
+      }
+    },
+    "Longitude" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pituusaste"
+          }
+        }
+      }
+    },
+    "Manage Account" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hallitse tiliä"
+          }
+        }
+      }
+    },
+    "Manage Device Notes in Settings" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hallitse laitteen merkintöjä asetuksissa"
+          }
+        }
+      }
+    },
+    "Map" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartta"
+          }
+        }
+      }
+    },
+    "Maps" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartat"
+          }
+        }
+      }
+    },
+    "Move Device Notes to %@?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siirretäänkö laitteen merkinnät kohteeseen %@?"
+          }
+        }
+      }
+    },
+    "Move Notes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siirrä merkinnät"
+          }
+        }
+      }
+    },
+    "Move notes that aren’t already assigned to an account, including their photos, coordinates, and pending saves. They upload when online. Keeping notes on device won’t cancel a move you already confirmed." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siirrä tiliin kuulumattomat merkinnät kuvineen, koordinaatteineen ja odottavine tallennuksineen. Ne lähetetään, kun verkkoyhteys on käytettävissä. Merkintöjen säilyttäminen laitteella ei peru jo vahvistamaasi siirtoa."
+          }
+        }
+      }
+    },
+    "New notes get a location automatically when this is on and location access is allowed." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun tämä asetus on käytössä ja sijainnin käyttö on sallittu, uusiin merkintöihin liitetään sijainti automaattisesti."
+          }
+        }
+      }
+    },
+    "New Note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uusi merkintä"
+          }
+        }
+      }
+    },
+    "Newest first" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uusimmat ensin"
+          }
+        }
+      }
+    },
+    "No Notes Yet" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä merkintöjä"
+          }
+        }
+      }
+    },
+    "No Located Notes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei sijainnin sisältäviä merkintöjä"
+          }
+        }
+      }
+    },
+    "No location" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei sijaintia"
+          }
+        }
+      }
+    },
+    "No Matching Notes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vastaavia merkintöjä"
+          }
+        }
+      }
+    },
+    "No note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei muistiinpanoa"
+          }
+        }
+      }
+    },
+    "No photo" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei kuvaa"
+          }
+        }
+      }
+    },
+    "No recent location was available." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuoretta sijaintitietoa ei ollut saatavilla."
+          }
+        }
+      }
+    },
+    "Note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muistiinpano"
+          }
+        }
+      }
+    },
+    "Note (optional)" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muistiinpano (valinnainen)"
+          }
+        }
+      }
+    },
+    "Notes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkinnät"
+          }
+        }
+      }
+    },
+    "Notes are only on this device" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkinnät ovat vain tällä laitteella"
+          }
+        }
+      }
+    },
+    "Notes are stored only on this device" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkinnät tallennetaan vain tälle laitteelle"
+          }
+        }
+      }
+    },
+    "Notes save on your device first." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkinnät tallentuvat ensin laitteellesi."
+          }
+        }
+      }
+    },
+    "Notes with a saved location will appear here. All notes are available in Notes." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tässä näkyvät sijainnin sisältävät merkinnät. Kaikki merkinnät löytyvät Merkinnät-välilehdeltä."
+          }
+        }
+      }
+    },
+    "Offline cache could not be updated" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paikallisia kopioita ei voitu päivittää"
+          }
+        }
+      }
+    },
+    "Offline Storage Unavailable" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paikallinen tallennustila ei ole saatavilla"
+          }
+        }
+      }
+    },
+    "Oldest first" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vanhimmat ensin"
+          }
+        }
+      }
+    },
+    "Only the text and choices to keep or remove saved attachments are kept in a draft. New photos, recordings, coordinates, and a changed observation time are lost when you close." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luonnokseen jäävät vain teksti sekä tallennettujen liitteiden säilytys- ja poistovalinnat. Uudet kuvat, nauhoitteet, koordinaatit ja muutettu havaintoaika menetetään, kun suljet luonnoksen."
+          }
+        }
+      }
+    },
+    "Open in Maps" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa Kartoissa"
+          }
+        }
+      }
+    },
+    "Open iOS Settings" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa iOS:n asetukset"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa asetukset"
+          }
+        }
+      }
+    },
+    "Open System Settings" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa Järjestelmäasetukset"
+          }
+        }
+      }
+    },
+    "Open your synced notes on devices signed in to the same account." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa synkronoidut merkintäsi millä tahansa samalle tilille kirjautuneella laitteella."
+          }
+        }
+      }
+    },
+    "Opening camera…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avataan kameraa…"
+          }
+        }
+      }
+    },
+    "Opens full-screen photo" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa kuvan koko näytölle"
+          }
+        }
+      }
+    },
+    "Opens note details" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa merkinnän tiedot"
+          }
+        }
+      }
+    },
+    "Photo" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuva"
+          }
+        }
+      }
+    },
+    "Photos and places" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuvat ja paikat"
+          }
+        }
+      }
+    },
+    "Preparing photo…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valmistellaan kuvaa…"
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tietosuojakäytäntö"
+          }
+        }
+      }
+    },
+    "Queue Revised Edit" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää muokattu versio jonoon"
+          }
+        }
+      }
+    },
+    "Refresh Notes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivitä merkinnät"
+          }
+        }
+      }
+    },
+    "Refresh Server Version" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivitä palvelimen versio"
+          }
+        }
+      }
+    },
+    "Remove Downloaded Notes from This Device" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista ladatut merkinnät tältä laitteelta"
+          }
+        }
+      }
+    },
+    "Remove Location" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista sijainti"
+          }
+        }
+      }
+    },
+    "Remove Photo" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista kuva"
+          }
+        }
+      }
+    },
+    "Retry" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yritä uudelleen"
+          }
+        }
+      }
+    },
+    "Retry Deletion" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yritä poistoa uudelleen"
+          }
+        }
+      }
+    },
+    "Retry Device Notebook" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yritä avata laitteen muistikirja uudelleen"
+          }
+        }
+      }
+    },
+    "Retry Photo" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yritä ladata kuva uudelleen"
+          }
+        }
+      }
+    },
+    "Retry Saving Draft" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yritä tallentaa luonnos uudelleen"
+          }
+        }
+      }
+    },
+    "Retry Sync" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synkronoi uudelleen"
+          }
+        }
+      }
+    },
+    "Review Device Notes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkista laitteen merkinnät"
+          }
+        }
+      }
+    },
+    "Review Pending Save" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkista odottava tallennus"
+          }
+        }
+      }
+    },
+    "Review pending save: %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkista odottava tallennus: %@"
+          }
+        }
+      }
+    },
+    "Revise Against This Version" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muokkaa tämän version pohjalta"
+          }
+        }
+      }
+    },
+    "Revised submission" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muokattu versio"
+          }
+        }
+      }
+    },
+    "Revision %llu" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versio %llu"
+          }
+        }
+      }
+    },
+    "Rust core" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust-ydin"
+          }
+        }
+      }
+    },
+    "Rust core %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust-ydin %@"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallenna"
+          }
+        }
+      }
+    },
+    "Save Queued Submission as a Copy" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallenna jonossa oleva versio kopiona"
+          }
+        }
+      }
+    },
+    "Save with Location" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallenna sijainnin kanssa"
+          }
+        }
+      }
+    },
+    "Save Without Location" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallenna ilman sijaintia"
+          }
+        }
+      }
+    },
+    "Saved location" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennettu sijainti"
+          }
+        }
+      }
+    },
+    "Saving note…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennetaan merkintää…"
+          }
+        }
+      }
+    },
+    "Search notes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hae merkinnöistä"
+          }
+        }
+      }
+    },
+    "Select a Note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse merkintä"
+          }
+        }
+      }
+    },
+    "Server version" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palvelimen versio"
+          }
+        }
+      }
+    },
+    "Session ended" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Istunto on päättynyt"
+          }
+        }
+      }
+    },
+    "Set a backend URL in Settings." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aseta palvelimen osoite asetuksissa."
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asetukset"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asetukset…"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaa"
+          }
+        }
+      }
+    },
+    "Show Located Notes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä sijainnin sisältävät merkinnät"
+          }
+        }
+      }
+    },
+    "Show Map" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä kartta"
+          }
+        }
+      }
+    },
+    "Show maps automatically" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä kartat automaattisesti"
+          }
+        }
+      }
+    },
+    "Show Welcome Screen" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä aloitusnäyttö"
+          }
+        }
+      }
+    },
+    "Showing the last cached version, if available. Reconnect to check the server version." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytetään viimeisin laitteelle tallennettu versio, jos se on saatavilla. Tarkista palvelimen versio muodostamalla verkkoyhteys."
+          }
+        }
+      }
+    },
+    "Showing the last confirmed version. Manage pending saves in Notes." : {
+      "comment" : "A description of the pending edit of an entry.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytetään viimeisin vahvistettu versio. Voit hallita odottavia tallennuksia Merkinnät-välilehdellä."
+          }
+        }
+      }
+    },
+    "Sign In" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaudu sisään"
+          }
+        }
+      }
+    },
+    "Sign in again to access this account." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaudu uudelleen käyttääksesi tätä tiliä."
+          }
+        }
+      }
+    },
+    "Sign in again to verify the destination account." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vahvista kohdetili kirjautumalla uudelleen."
+          }
+        }
+      }
+    },
+    "Sign In Required" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjautuminen vaaditaan"
+          }
+        }
+      }
+    },
+    "Sign in to %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaudu sovellukseen %@"
+          }
+        }
+      }
+    },
+    "Sign in to the same account again in your browser to authorize deletion." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vahvista poisto kirjautumalla selaimessa uudelleen samalle tilille."
+          }
+        }
+      }
+    },
+    "Sign Out" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaudu ulos"
+          }
+        }
+      }
+    },
+    "Sign Out of %@?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaudutaanko ulos tililtä %@?"
+          }
+        }
+      }
+    },
+    "Sign-in or secure storage failed. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjautuminen tai tietojen turvallinen tallennus epäonnistui. Tarkista yhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Sign-in requires an HTTPS backend URL." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjautuminen vaatii palvelimen HTTPS-osoitteen."
+          }
+        }
+      }
+    },
+    "Sign-in was canceled." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjautuminen peruutettiin."
+          }
+        }
+      }
+    },
+    "Signed in" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjautunut sisään"
+          }
+        }
+      }
+    },
+    "Signing in keeps your device notebook separate. You can choose to move its saved notes to your account after you sign in." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laitteen muistikirja säilyy erillisenä, kun kirjaudut sisään. Voit halutessasi siirtää sen tallennetut merkinnät tilillesi kirjautumisen jälkeen."
+          }
+        }
+      }
+    },
+    "Signing in opens your account notebook. Device notes stay separate unless you choose to move them." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjautuminen avaa tilisi muistikirjan. Laitteen merkinnät pysyvät erillään, ellet päätä siirtää niitä."
+          }
+        }
+      }
+    },
+    "Signing in…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaudutaan sisään…"
+          }
+        }
+      }
+    },
+    "Sort" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Järjestä"
+          }
+        }
+      }
+    },
+    "Stop Getting Location" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta sijainnin haku"
+          }
+        }
+      }
+    },
+    "Support" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuki"
+          }
+        }
+      }
+    },
+    "Syncing pending saves…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synkronoidaan odottavia tallennuksia…"
+          }
+        }
+      }
+    },
+    "Take Photo" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ota kuva"
+          }
+        }
+      }
+    },
+    "Terms" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käyttöehdot"
+          }
+        }
+      }
+    },
+    "Text contains unsupported control characters." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teksti sisältää merkkejä, joita ei tueta."
+          }
+        }
+      }
+    },
+    "The account changed while this note was open. It was not saved." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tili vaihtui, kun tämä merkintä oli auki. Sitä ei tallennettu."
+          }
+        }
+      }
+    },
+    "The app will stop trying to send “%@”. This won’t undo a save the server already received." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkinnän ”%@” lähettämistä ei enää yritetä. Tämä ei peru palvelimelle jo saapunutta tallennusta."
+          }
+        }
+      }
+    },
+    "The server could not complete the request. Try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palvelin ei voinut käsitellä pyyntöä loppuun. Yritä uudelleen."
+          }
+        }
+      }
+    },
+    "The server has already used this save request for a different note." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palvelin on jo käyttänyt tämän tallennuspyynnön toiseen merkintään."
+          }
+        }
+      }
+    },
+    "The backend is fixed for this release." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palvelinta ei voi vaihtaa tässä versiossa."
+          }
+        }
+      }
+    },
+    "The camera is unavailable. You can choose a photo instead." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera ei ole käytettävissä. Voit valita kuvan kirjastosta."
+          }
+        }
+      }
+    },
+    "The development TLS configuration is incomplete, invalid, or does not match the issuer and backend. Check or remove it and restart the app." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kehitysympäristön TLS-asetukset ovat puutteelliset, virheelliset tai eivät vastaa tunnistuspalvelua ja palvelinta. Tarkista tai poista asetukset ja käynnistä sovellus uudelleen."
+          }
+        }
+      }
+    },
+    "The note is no longer on the server." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintää ei enää ole palvelimella."
+          }
+        }
+      }
+    },
+    "The note was not accepted. Check the draft and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintää ei hyväksytty. Tarkista luonnos ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "The identity provider is fixed for this release." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnistuspalvelua ei voi vaihtaa tässä versiossa."
+          }
+        }
+      }
+    },
+    "The note is too long." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muistiinpano on liian pitkä."
+          }
+        }
+      }
+    },
+    "The offline queue is full. Sync or discard pending saves to make room." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennusjono on täynnä. Vapauta tilaa synkronoimalla tai hylkäämällä odottavia tallennuksia."
+          }
+        }
+      }
+    },
+    "The title is too long." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otsikko on liian pitkä."
+          }
+        }
+      }
+    },
+    "These coordinates are invalid." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koordinaatit ovat virheelliset."
+          }
+        }
+      }
+    },
+    "This Can’t Be Undone" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tätä ei voi perua"
+          }
+        }
+      }
+    },
+    "This device keeps your save even without a connection." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintä tallentuu tälle laitteelle myös ilman verkkoyhteyttä."
+          }
+        }
+      }
+    },
+    "This note already has a pending edit. Sync or discard it before changing the note again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkinnällä on jo odottava muutos. Synkronoi tai hylkää se ennen kuin muokkaat merkintää uudelleen."
+          }
+        }
+      }
+    },
+    "This note changed on another device. Copy anything you need from your draft, then reopen the note to edit the latest version." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintää on muutettu toisella laitteella. Kopioi luonnoksesta tarvitsemasi tiedot ja avaa merkintä uudelleen muokataksesi uusinta versiota."
+          }
+        }
+      }
+    },
+    "This notebook also has pending saves. Moving notes includes those submitted changes." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muistikirjassa on myös odottavia tallennuksia. Ne siirtyvät merkintöjen mukana."
+          }
+        }
+      }
+    },
+    "This queued save has no confirmed note to compare." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jonossa olevalle tallennukselle ei ole vahvistettua vertailuversiota."
+          }
+        }
+      }
+    },
+    "This release is not configured correctly. Contact support." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämän version asetuksissa on virhe. Ota yhteyttä tukeen."
+          }
+        }
+      }
+    },
+    "Title" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otsikko"
+          }
+        }
+      }
+    },
+    "To open your device notebook, sign out and choose Continue Without an Account. Drafts stay on this device." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa laitteen muistikirja kirjautumalla ulos ja valitsemalla Jatka ilman tiliä. Luonnokset jäävät tälle laitteelle."
+          }
+        }
+      }
+    },
+    "Try a different search or filter." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kokeile toista hakusanaa tai suodatinta."
+          }
+        }
+      }
+    },
+    "Try Location Again" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hae sijainti uudelleen"
+          }
+        }
+      }
+    },
+    "Updating account…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivitetään tiliä…"
+          }
+        }
+      }
+    },
+    "Use Development Mode Without Sign-In" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käytä kehitystilaa kirjautumatta"
+          }
+        }
+      }
+    },
+    "Use New Note to write your first note." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luo ensimmäinen merkintä valitsemalla Uusi merkintä."
+          }
+        }
+      }
+    },
+    "Use server location" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käytä palvelimen sijaintia"
+          }
+        }
+      }
+    },
+    "Verify and Delete" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vahvista ja poista"
+          }
+        }
+      }
+    },
+    "Verify and Retry Account Deletion?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vahvistetaanko tilin poisto ja yritetäänkö sitä uudelleen?"
+          }
+        }
+      }
+    },
+    "Verifying your account in the browser…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vahvistetaan tiliä selaimessa…"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versio"
+          }
+        }
+      }
+    },
+    "Waiting to sync with the server." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odotetaan synkronointia palvelimen kanssa."
+          }
+        }
+      }
+    },
+    "Welcome to %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tervetuloa sovellukseen %@"
+          }
+        }
+      }
+    },
+    "When you sign in" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun kirjaudut sisään"
+          }
+        }
+      }
+    },
+    "With location" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijainnilliset"
+          }
+        }
+      }
+    },
+    "With photo" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuvalliset"
+          }
+        }
+      }
+    },
+    "Works offline" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toimii ilman verkkoyhteyttä"
+          }
+        }
+      }
+    },
+    "Write field notes with photos and places, even without a connection." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaa havaintosi kuvineen ja sijainteineen myös ilman verkkoyhteyttä."
+          }
+        }
+      }
+    },
+    "You can keep working on this draft later or discard your unsaved changes." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voit jatkaa luonnoksen muokkaamista myöhemmin tai hylätä tallentamattomat muutokset."
+          }
+        }
+      }
+    },
+    "You signed in to a different account. Nothing was deleted." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjauduit toiselle tilille. Mitään ei poistettu."
+          }
+        }
+      }
+    },
+    "You signed in to a different account. The deletion request was not resent." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjauduit toiselle tilille. Poistopyyntöä ei lähetetty uudelleen."
+          }
+        }
+      }
+    },
+    "Your %@ account and sign-in identity were deleted, and cleanup on this device is complete." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilisi sovelluksessa %@ ja siihen liittyvä kirjautumistunnus on poistettu. Myös tilin tiedot on poistettu tältä laitteelta."
+          }
+        }
+      }
+    },
+    "Your device notebook stays separate. In Settings you can choose to move saved notes, photos, and coordinates to your account." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laitteen muistikirja säilyy erillisenä. Voit halutessasi siirtää tallennetut merkinnät kuvineen ja koordinaatteineen tilillesi asetuksissa."
+          }
+        }
+      }
+    },
+    "Your notes stay in your account." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintäsi säilyvät tililläsi."
+          }
+        }
+      }
+    },
+    "Your queued submission" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jonossa oleva versiosi"
+          }
+        }
+      }
+    },
+    "Your unsaved changes will be lost." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallentamattomat muutokset menetetään."
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää"
+          }
+        }
+      }
+    },
+    "Unsynced edits" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synkronoimattomat muokkaukset"
+          }
+        }
+      }
+    },
+    "New note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uusi merkintä"
+          }
+        }
+      }
+    },
+    "Edited note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muokattu merkintä"
+          }
+        }
+      }
+    },
+    "Includes a photo" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisältää kuvan"
+          }
+        }
+      }
+    },
+    "Show Saved Photos" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä tallennetut kuvat"
+          }
+        }
+      }
+    },
+    "Restore Saved Photos" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palauta tallennetut kuvat"
+          }
+        }
+      }
+    },
+    "Removed saved photos are deleted when you save." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistetut tallennetut kuvat poistetaan, kun tallennat muutokset."
+          }
+        }
+      }
+    },
+    "This note has the most photos it can hold." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintään ei mahdu enempää kuvia."
+          }
+        }
+      }
+    },
+    "Photos" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuvat"
+          }
+        }
+      }
+    },
+    "Keep saved photos" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytä tallennetut kuvat"
+          }
+        }
+      }
+    },
+    "Remove saved photos" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista tallennetut kuvat"
+          }
+        }
+      }
+    },
+    "Keep server photos" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytä palvelimen kuvat"
+          }
+        }
+      }
+    },
+    "You can attach up to %lld photos. They upload with the note if it syncs." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voit liittää enintään %lld kuvaa. Ne lähetetään merkinnän mukana synkronoinnin yhteydessä."
+          }
+        }
+      }
+    },
+    "Saved photos to keep: %lld" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytettävät tallennetut kuvat: %lld"
+          }
+        }
+      }
+    },
+    "New photos to attach: %lld" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liitettävät uudet kuvat: %lld"
+          }
+        }
+      }
+    },
+    "Tags" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnisteet"
+          }
+        }
+      }
+    },
+    "Tag" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunniste"
+          }
+        }
+      }
+    },
+    "All tags" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaikki tunnisteet"
+          }
+        }
+      }
+    },
+    "No tags" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei tunnisteita"
+          }
+        }
+      }
+    },
+    "Add tag" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää tunniste"
+          }
+        }
+      }
+    },
+    "Add tag %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää tunniste %@"
+          }
+        }
+      }
+    },
+    "Remove tag %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista tunniste %@"
+          }
+        }
+      }
+    },
+    "Tags: %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnisteet: %@"
+          }
+        }
+      }
+    },
+    "This note has the most tags it can hold." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tässä merkinnässä on jo enimmäismäärä tunnisteita."
+          }
+        }
+      }
+    },
+    "A note can have up to %lld tags." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkinnällä voi olla enintään %lld tunnistetta."
+          }
+        }
+      }
+    },
+    "A tag can have up to %lld characters and no commas or control characters." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnisteessa voi olla enintään %lld merkkiä, eikä siinä saa olla pilkkuja tai ohjausmerkkejä."
+          }
+        }
+      }
+    },
+    "Press Return or type a comma to add a tag. %lld / %lld" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää tunniste painamalla Return tai kirjoittamalla pilkku. %lld / %lld"
+          }
+        }
+      }
+    },
+    "Export" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vie"
+          }
+        }
+      }
+    },
+    "GeoJSON for maps" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GeoJSON karttoja varten"
+          }
+        }
+      }
+    },
+    "GPX for GPS devices" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX GPS-laitteille"
+          }
+        }
+      }
+    },
+    "CSV for spreadsheets" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV taulukkolaskentaan"
+          }
+        }
+      }
+    },
+    "Observed" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Havaittu"
+          }
+        }
+      }
+    },
+    "Choose a time between 1900 and now." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse aika vuoden 1900 ja nykyhetken väliltä."
+          }
+        }
+      }
+    },
+    "Opens the editor for a new note." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa uuden merkinnän muokkaimen."
+          }
+        }
+      }
+    },
+    "Deleting %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistetaan %@"
+          }
+        }
+      }
+    },
+    "Pending Delete" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odottava poisto"
+          }
+        }
+      }
+    },
+    "Keep the Note" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytä merkintä"
+          }
+        }
+      }
+    },
+    "This note changed on another device, so it was not deleted. Keep the note to see the latest version." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tätä merkintää muutettiin toisella laitteella, joten sitä ei poistettu. Säilytä merkintä nähdäksesi uusimman version."
+          }
+        }
+      }
+    },
+    "The note will be deleted when this device can reach the server." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkintä poistetaan, kun tämä laite saa yhteyden palvelimeesi."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

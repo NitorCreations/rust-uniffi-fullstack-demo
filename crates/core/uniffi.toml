@@ -1,0 +1,4 @@
+[bindings.kotlin]
+android = true
+# The app supports Android 8, where `Reference.reachabilityFence` does not exist and calling it would crash.
+java_8_compatible = true

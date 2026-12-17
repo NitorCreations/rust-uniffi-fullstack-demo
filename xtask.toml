@@ -1,0 +1,410 @@
+# Task graph for Fieldlog's parallel local test runner (`./test.sh`, `cargo xtask`, or the installed `fieldlog-xtask` binary).
+#
+# The runner is the `cli-tools-xtask` library from https://github.com/Esgrove/cli-tools,
+# built by `crates/xtask` together with the Fieldlog builtins listed below.
+# Edit this file to add, reorder, or tune tasks, dependencies, priorities, and shared-resource locks
+# without rebuilding `crates/xtask`.
+# See the cli-tools-xtask README for the full task file reference.
+#
+# Fields on each `[[tasks]]` entry:
+#   id                 Unique task identifier (used for selecting tasks on the command line, `deps`, `after`, and log names).
+#   label              Human-readable description shown in live output.
+#   priority           1-10 scheduling priority matching prek: 1 is highest (runs first), larger runs later (default: 5).
+#   deps               Hard prerequisite task IDs (must be enabled and pass before this task starts).
+#   after              Soft ordering dependencies (waited on only when the referenced task is enabled).
+#   locks              Arbitrary exclusive resource names that cannot overlap concurrently.
+#   scopes             Scope tags for `--scope` (`rust`, `backend`, `core`, `web`, `ios`, `android`, `infra`, or `mobile`).
+#   when               Condition expression over the flags below, the named `[conditions]`,
+#                      and the built-in `macos`, `linux`, `windows`, `unix`, `ci`, and `dryrun`,
+#                      combined with `!`, `&&`, `||`, and parentheses (default: always).
+#   require_commands   Tools that must exist on PATH before running (string or `{ name, hint }`).
+#   skip_if_missing    Optional tool name; if absent from PATH, the task is marked Skipped instead of Failed.
+#   env_profile        Name of an `[env_profiles]` entry applied to every command of the task.
+#   notes              Extra lines printed at the end of the run when the task succeeds (e.g. coverage report paths).
+#   builtin            Rust setup handler from `crates/xtask` (`ensure-web-deps`, `prepare-android-emulator`,
+#                      `prepare-ios-simulator`, `rust-tests`).
+#   command / commands Command step(s) to execute when `builtin` is not set.
+#                      `${ANDROID_SERIAL}` and `${IOS_SIMULATOR_ID}` come from the prepare builtins.
+
+[settings]
+log_dir = "target/test-logs"
+rerun_prefix = "./test.sh"
+# Lets the generic `xtask` binary from cli-tools hand the run over to the Fieldlog runner with its builtins.
+runner = ["cargo", "run", "--quiet", "--package", "xtask", "--"]
+
+[flags.all]
+short = "a"
+help = "Also run formatting, Clippy, SQLx metadata (needs Docker), dependency policy, Playwright browser tests, Android unit and UI tests, and iOS tests on macOS"
+implies = ["web"]
+
+[flags.web]
+short = "w"
+help = "Run the Docker-free Playwright web UI suite"
+
+[flags.e2e]
+short = "e"
+help = "Check seed idempotence, TLS, direct Postgres, startup, and mobile-client round trips in fresh disposable containers"
+
+[flags.coverage]
+short = "c"
+help = "Measure Rust coverage with cargo-llvm-cov, and with --all also write the Android JaCoCo report and the iOS coverage result bundle"
+
+[flags.fuzz]
+short = "z"
+help = "Fuzz every target in fuzz/ for 60 seconds each (needs cargo-fuzz and a nightly toolchain)"
+
+[flags.mutants]
+short = "m"
+help = "Mutation-test the Rust workspace with cargo-mutants in disposable Postgres (needs Docker, takes hours)"
+
+[flags.show-ui]
+short = "u"
+help = "Open the dedicated Fieldlog Tests simulator to watch backend-free UI tests"
+requires = ["all"]
+platforms = ["macos"]
+
+[flags.no-nextest]
+short = "N"
+help = "Use cargo test instead of cargo nextest even when cargo-nextest is installed"
+
+[scopes.mobile]
+includes = ["ios", "android"]
+
+# Offline SQLx metadata and no live database overrides for Rust builds and tests.
+[env_profiles.isolated-rust]
+set = { SQLX_OFFLINE = "true" }
+remove = [
+  "FIELDLOG_TEST_BASE_URL",
+  "DATABASE_URL",
+]
+
+# Web dependencies
+
+[[tasks]]
+id = "web-deps"
+label = "Ensure web JS/TS dependencies (bun install)"
+priority = 3
+locks = ["web-node-modules"]
+scopes = ["web", "infra"]
+when = "web"
+builtin = "ensure-web-deps"
+dry_run_summary = "bun install --cwd web --frozen-lockfile (if missing)"
+
+# Static checks (--all)
+
+[[tasks]]
+id = "ruff-format"
+label = "Python formatting (ruff format --check)"
+scopes = ["infra"]
+when = "all"
+command = ["uv", "run", "--frozen", "ruff", "format", "--check"]
+
+[[tasks]]
+id = "ruff-check"
+label = "Python lint (ruff check)"
+scopes = ["infra"]
+when = "all"
+command = ["uv", "run", "--frozen", "ruff", "check"]
+
+[[tasks]]
+id = "ty-check"
+label = "Python typecheck (ty check)"
+scopes = ["infra"]
+when = "all"
+command = ["uv", "run", "--frozen", "ty", "check"]
+
+[[tasks]]
+id = "check-localization"
+label = "Localization keys check"
+scopes = ["infra", "ios", "android", "web"]
+when = "all"
+command = ["uv", "run", "--script", "./scripts/check-localization.py"]
+
+[[tasks]]
+id = "oxfmt"
+label = "JS/TS formatting (oxfmt --check)"
+deps = ["web-deps"]
+scopes = ["web", "infra"]
+when = "all"
+command = ["bun", "run", "--cwd", "web", "format:check"]
+
+[[tasks]]
+id = "oxlint"
+label = "JS/TS lint (oxlint --deny-warnings)"
+deps = ["web-deps"]
+scopes = ["web", "infra"]
+when = "all"
+command = ["bun", "run", "--cwd", "web", "lint"]
+
+[[tasks]]
+id = "web-typecheck"
+label = "Web TypeScript check (bun check)"
+deps = ["web-deps"]
+scopes = ["web"]
+when = "all"
+command = ["bun", "check", "--cwd", "web"]
+
+[[tasks]]
+id = "cargo-fmt"
+label = "Rust formatting (cargo fmt --all --check)"
+priority = 4
+scopes = ["rust", "backend", "core", "web"]
+when = "all"
+env_profile = "isolated-rust"
+command = ["cargo", "fmt", "--all", "--check"]
+
+[[tasks]]
+id = "cargo-deny"
+label = "Rust dependency policy (cargo deny check)"
+priority = 4
+scopes = ["rust", "backend", "core"]
+when = "all"
+env_profile = "isolated-rust"
+require_commands = [
+  { name = "cargo-deny", hint = "cargo-deny not found. Install it with: cargo install cargo-deny --locked" },
+]
+command = ["cargo", "deny", "check"]
+
+[[tasks]]
+id = "cargo-clippy"
+label = "Rust lints (cargo clippy --workspace --all-targets)"
+priority = 6
+locks = ["cargo-target"]
+scopes = ["rust", "backend", "core", "web"]
+when = "all"
+env_profile = "isolated-rust"
+command = ["cargo", "clippy", "--workspace", "--all-targets", "--locked", "--", "-Dwarnings"]
+
+[[tasks]]
+id = "sqlx-check"
+label = "SQLx offline metadata check against disposable Postgres"
+priority = 6
+locks = ["cargo-target"]
+scopes = ["rust", "backend"]
+when = "all"
+env_profile = "isolated-rust"
+command = ["bash", "./scripts/build-backend.sh", "--check"]
+
+[[tasks]]
+id = "slb"
+label = "Semantic line-break check (slb)"
+scopes = ["infra"]
+when = "all"
+skip_if_missing = "slb"
+command = ["slb"]
+
+# Mobile: Android (--all)
+
+[[tasks]]
+id = "prepare-android-emulator"
+label = "Select and boot dedicated Fieldlog_UI_Tests Android emulator"
+priority = 1
+scopes = ["android", "mobile"]
+when = "all"
+builtin = "prepare-android-emulator"
+dry_run_summary = "select/boot Fieldlog_UI_Tests Android emulator"
+
+[[tasks]]
+id = "build-android-core"
+label = "Build debug Android Rust core and Kotlin bindings"
+priority = 2
+locks = ["cargo-target"]
+scopes = ["android", "mobile", "core"]
+when = "all"
+env_profile = "isolated-rust"
+require_commands = [
+  { name = "cargo-ndk", hint = "cargo-ndk not found. Install it with: cargo install cargo-ndk --locked" },
+]
+command = ["bash", "./scripts/build-android.sh", "--debug"]
+
+[[tasks]]
+id = "android-lint-unit"
+label = "Android lintDebug + debug unit tests"
+priority = 3
+deps = ["build-android-core"]
+scopes = ["android", "mobile"]
+when = "all && !coverage"
+command = ["bash", "./android/gradlew", "--project-dir", "android", "lintDebug", "testDebugUnitTest"]
+
+[[tasks]]
+id = "android-lint-unit-coverage"
+label = "Android lintDebug + JaCoCo unit test coverage"
+priority = 3
+deps = ["build-android-core"]
+scopes = ["android", "mobile"]
+when = "all && coverage"
+notes = ["Android coverage: android/app/build/reports/coverage/test/debug/index.html"]
+command = ["bash", "./android/gradlew", "--project-dir", "android", "-Pfieldlog.coverage=true", "lintDebug", "createDebugUnitTestCoverageReport"]
+
+[[tasks]]
+id = "android-ui-tests"
+label = "Android instrumented + Compose UI tests"
+priority = 3
+deps = ["build-android-core", "prepare-android-emulator"]
+# Only one of the two unit test tasks is enabled, depending on `--coverage`.
+after = ["android-lint-unit", "android-lint-unit-coverage"]
+locks = ["android-emulator"]
+scopes = ["android", "mobile"]
+when = "all"
+commands = [
+  { argv = ["bash", "./android/gradlew", "--project-dir", "android", "-Pfieldlog.uiTests=true", "connectedDebugAndroidTest"], env = { ANDROID_SERIAL = "${ANDROID_SERIAL}" } },
+]
+
+# Mobile: iOS (--all on macOS)
+
+[[tasks]]
+id = "prepare-ios-simulator"
+label = "Select and boot dedicated Fieldlog Tests iOS simulator"
+priority = 1
+scopes = ["ios", "mobile"]
+when = "all && macos"
+builtin = "prepare-ios-simulator"
+dry_run_summary = "xcrun simctl bootstatus <Fieldlog Tests UDID> -b"
+
+[[tasks]]
+id = "build-ios-core"
+label = "Build debug iOS XCFramework, Swift bindings, and Xcode project"
+priority = 1
+locks = ["cargo-target", "ios-project"]
+scopes = ["ios", "mobile", "core"]
+when = "all && macos"
+env_profile = "isolated-rust"
+command = ["bash", "./scripts/build-ios.sh", "--debug"]
+
+[[tasks]]
+id = "ios-tests"
+label = "iOS unit/UI tests + localization"
+priority = 3
+deps = ["build-ios-core", "prepare-ios-simulator"]
+locks = ["ios-project"]
+scopes = ["ios", "mobile"]
+when = "all && macos && !coverage"
+commands = [
+  { argv = ["xcodebuild", "-project", "ios/Fieldlog.xcodeproj", "-scheme", "Fieldlog", "-configuration", "Debug", "-destination", "platform=iOS Simulator,id=${IOS_SIMULATOR_ID}", "-derivedDataPath", "target/ios/localization-tests", "SWIFT_EMIT_LOC_STRINGS=YES", "-only-testing:FieldlogTests", "-only-testing:FieldlogUITests", "-parallel-testing-enabled", "NO", "test"], pipe_through = ["xcbeautify"] },
+  { argv = ["uv", "run", "--script", "scripts/check-localization.py", "--stringsdata", "target/ios/localization-tests/Build/Intermediates.noindex/Fieldlog.build/Debug-iphonesimulator/Fieldlog.build/Objects-normal/arm64"] },
+]
+
+[[tasks]]
+id = "ios-tests-coverage"
+label = "iOS unit/UI tests + localization + coverage"
+priority = 3
+deps = ["build-ios-core", "prepare-ios-simulator"]
+locks = ["ios-project"]
+scopes = ["ios", "mobile"]
+when = "all && macos && coverage"
+notes = ["iOS coverage: target/ios-coverage.xcresult"]
+commands = [
+  { argv = ["rm", "-rf", "target/ios-coverage.xcresult"] },
+  { argv = ["xcodebuild", "-project", "ios/Fieldlog.xcodeproj", "-scheme", "Fieldlog", "-configuration", "Debug", "-destination", "platform=iOS Simulator,id=${IOS_SIMULATOR_ID}", "-derivedDataPath", "target/ios/localization-tests", "SWIFT_EMIT_LOC_STRINGS=YES", "-only-testing:FieldlogTests", "-only-testing:FieldlogUITests", "-parallel-testing-enabled", "NO", "-enableCodeCoverage", "YES", "-resultBundlePath", "target/ios-coverage.xcresult", "test"], pipe_through = ["xcbeautify"] },
+  { argv = ["uv", "run", "--script", "scripts/check-localization.py", "--stringsdata", "target/ios/localization-tests/Build/Intermediates.noindex/Fieldlog.build/Debug-iphonesimulator/Fieldlog.build/Objects-normal/arm64"] },
+  { argv = ["xcrun", "xccov", "view", "--report", "--only-targets", "target/ios-coverage.xcresult"] },
+]
+
+[[tasks]]
+id = "macos-tests"
+label = "macOS unit and UI tests"
+priority = 3
+deps = ["build-ios-core"]
+locks = ["ios-project"]
+scopes = ["ios", "mobile"]
+when = "all && macos"
+commands = [
+  { argv = ["xcodebuild", "-project", "ios/Fieldlog.xcodeproj", "-scheme", "FieldlogMac", "-configuration", "Debug", "-destination", "platform=macOS", "-derivedDataPath", "target/ios/macos-tests", "test"], pipe_through = ["xcbeautify"] },
+]
+
+# Shell and E2E tests
+
+[[tasks]]
+id = "test-setup-local-env"
+label = "Shell test: test-setup-local-env.sh"
+scopes = ["infra"]
+command = ["bash", "./tests/test-setup-local-env.sh"]
+
+[[tasks]]
+id = "test-setup-dev"
+label = "Shell test: test-setup-dev.sh"
+scopes = ["infra"]
+command = ["bash", "./tests/test-setup-dev.sh"]
+
+[[tasks]]
+id = "test-xtask-runner"
+label = "Shell test: test-xtask-runner.sh"
+locks = ["cargo-target"]
+scopes = ["infra"]
+env_profile = "isolated-rust"
+command = ["bash", "./tests/test-xtask-runner.sh"]
+
+[[tasks]]
+id = "test-seed-db"
+label = "E2E shell test: test-seed-db.sh"
+scopes = ["backend", "infra"]
+when = "e2e"
+command = ["bash", "./tests/test-seed-db.sh"]
+
+[[tasks]]
+id = "test-production-db"
+label = "E2E TLS Postgres test: test-production-db.sh"
+priority = 7
+locks = ["cargo-target"]
+scopes = ["backend", "rust"]
+when = "e2e"
+command = ["bash", "./tests/test-production-db.sh"]
+
+# Rust workspace tests
+
+[[tasks]]
+id = "rust-tests"
+label = "Rust workspace tests"
+locks = ["cargo-target"]
+scopes = ["rust", "backend", "core", "web"]
+when = "!e2e"
+builtin = "rust-tests"
+dry_run_summary = "cargo nextest run --workspace (+ --doc) or cargo llvm-cov / cargo test"
+
+[[tasks]]
+id = "live-rust-tests"
+label = "Live Rust workspace tests (disposable Postgres)"
+locks = ["cargo-target"]
+scopes = ["rust", "backend", "core", "web"]
+when = "e2e"
+builtin = "rust-tests"
+dry_run_summary = "disposable postgres + cargo nextest/llvm-cov/test --workspace (live)"
+
+# Fuzzing (--fuzz)
+
+[[tasks]]
+id = "fuzz"
+label = "Fuzz targets (scripts/fuzz.sh)"
+priority = 8
+locks = ["cargo-target"]
+scopes = ["rust", "backend", "core", "web"]
+when = "fuzz"
+require_commands = [{ name = "cargo-fuzz", hint = "Install it with: cargo install cargo-fuzz --locked" }]
+command = ["bash", "./scripts/fuzz.sh"]
+
+# Mutation testing (--mutants)
+
+[[tasks]]
+id = "mutants"
+label = "Mutation tests (scripts/mutants.sh)"
+priority = 9
+scopes = ["rust", "backend", "core", "web"]
+when = "mutants"
+require_commands = [
+  { name = "cargo-mutants", hint = "Install it with: cargo install cargo-mutants --locked" },
+  { name = "docker", hint = "Start Docker before running --mutants." },
+]
+command = ["bash", "./scripts/mutants.sh"]
+notes = ["Missed mutants: target/mutants/missed.txt"]
+
+# Web Playwright UI tests (--web / --all)
+
+[[tasks]]
+id = "web-playwright"
+label = "Playwright web UI tests (bun run test:web)"
+priority = 4
+deps = ["web-deps"]
+locks = ["cargo-target"]
+scopes = ["web"]
+when = "web"
+command = ["bun", "run", "--cwd", "web", "test:web"]

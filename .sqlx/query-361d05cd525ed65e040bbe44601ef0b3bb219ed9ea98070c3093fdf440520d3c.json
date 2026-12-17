@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT expires_at IS NULL AS \"durable!\" FROM web_deletion_receipts WHERE issuer=$1 AND subject=$2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "durable!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "361d05cd525ed65e040bbe44601ef0b3bb219ed9ea98070c3093fdf440520d3c"
+}

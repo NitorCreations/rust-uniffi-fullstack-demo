@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ copy.edit_page_title }}{% endblock %}
+{% block scripts %}
+  <script src="{{ crate::routes::assets::asset_url("/static/notes.js") }}" defer></script>
+{% endblock %}
+{% block content %}
+  <a class="back-link" href="/notes/{{ entry.id }}">{{ copy.back_to_note }}</a>
+  <h1>{{ copy.edit_heading }}</h1>
+  {% if let Some(message) = issue %}<p id="edit-error" class="form-error" role="alert">{{ message }}</p>{% endif %}
+  {% if conflict %}
+  <section class="panel entry conflict-panel" aria-labelledby="latest" tabindex="-1" autofocus data-conflict-panel>
+    <h2 id="latest">{{ copy.conflict_heading }}</h2>
+    <p role="alert">{{ copy.conflict_intro }}</p>
+    <h3>{{ entry.title }}</h3>
+    {% if let Some(text) = entry.note %}<p class="note-body">{{ text }}</p>{% endif %}
+  </section>
+  {% endif %}
+  <form class="panel entry edit-form" data-edit-form data-note-form method="post" action="/notes/{{ entry.id }}/edit" enctype="multipart/form-data"
+        data-draft-scope="{{ draft_scope }}"{% if fresh %} data-draft-restore{% endif %}>
+    <p class="draft-notice" role="status" hidden data-draft-notice>{{ copy.draft_restored }} <button class="link-button" type="button" data-discard-draft>{{ copy.discard_draft }}</button></p>
+    <p class="draft-notice" role="status" hidden data-draft-offer>{{ copy.draft_outdated }} <button class="link-button" type="button" data-use-draft>{{ copy.use_draft }}</button> <button class="link-button" type="button" data-discard-draft>{{ copy.discard_outdated_draft }}</button></p>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="revision" value="{{ revision }}">
+    <div class="field-group">
+      <label for="title">{{ copy.field_title }}</label>
+      <input id="title" name="title" required maxlength="{{ title_max_chars }}" value="{{ title }}"
+             aria-describedby="{% if issue_target.title_invalid() %}edit-error {% endif %}title-count"
+             {% if issue_target.title_invalid() %}aria-invalid="true"{% endif %}>
+      <p id="title-count" class="field-count" aria-live="polite" data-char-count-for="title" data-max="{{ title_max_chars }}" data-unit="{{ copy.characters_unit }}">{{ title_chars }} / {{ title_max_chars }} {{ copy.characters_unit }}</p>
+    </div>
+    <div class="field-group">
+      <label for="note">{{ copy.field_note }}</label>
+      <textarea id="note" name="note" rows="8" maxlength="{{ note_max_chars }}"
+                aria-describedby="{% if issue_target.note_invalid() %}edit-error {% endif %}note-count"
+                {% if issue_target.note_invalid() %}aria-invalid="true"{% endif %}>{{ note }}</textarea>
+      <p id="note-count" class="field-count" aria-live="polite" data-char-count-for="note" data-max="{{ note_max_chars }}" data-unit="{{ copy.characters_unit }}">{{ note_chars }} / {{ note_max_chars }} {{ copy.characters_unit }}</p>
+    </div>
+    <div class="field-group" data-tag-field data-remove-label="{{ copy.remove_tag }}">
+      <label for="tags">{{ copy.field_tags }}</label>
+      <input id="tags" name="tags" value="{{ tags }}" autocomplete="off" maxlength="400"
+             aria-describedby="tags-hint" data-tag-input>
+      <p id="tags-hint" class="field-hint">{{ copy.field_tags_hint }}</p>
+      <ul class="tag-list" data-tag-chips hidden></ul>
+    </div>
+    <div class="field-group">
+      <label for="observed_at">{{ copy.field_observed_at }}</label>
+      <input id="observed_at" name="observed_at" type="datetime-local" value="{{ observed_at }}" step="60"
+             aria-describedby="observed-at-hint"{% if issue_target.observed_at_invalid() %} aria-invalid="true"{% endif %}>
+      <input type="hidden" name="observed_original" value="{{ observed_original }}">
+      <p id="observed-at-hint" class="field-hint">{{ copy.field_observed_at_hint }}</p>
+    </div>
+    {% if !photos.is_empty() %}
+    <fieldset class="field-group current-photos">
+      <legend class="field-label">{{ copy.current_photos }}</legend>
+      <input type="hidden" name="photos_listed" value="true">
+      <ul class="photo-grid">
+      {% for photo in photos %}
+        <li>
+          <img src="/notes/{{ entry.id }}/photos/{{ photo.id }}" alt="{{ copy.photo_alt }}" loading="lazy">
+          <label class="checkbox"><input type="checkbox" name="keep_photo" value="{{ photo.id }}" data-kept-photo{% if photo.kept %} checked{% endif %}> {{ copy.keep_photo }}</label>
+        </li>
+      {% endfor %}
+      </ul>
+    </fieldset>
+    {% endif %}
+    {% if let Some(audio) = audio %}
+    <fieldset class="field-group current-audio">
+      <legend class="field-label">{{ copy.audio_clip }}</legend>
+      <audio controls preload="metadata" src="/notes/{{ entry.id }}/audio/{{ audio.id }}">{{ copy.audio_unsupported }}</audio>
+      <label class="checkbox"><input type="checkbox" name="remove_audio" value="true"{% if audio.removed %} checked{% endif %}> {{ copy.remove_audio }}</label>
+    </fieldset>
+    {% endif %}
+{% include "note_media_fields.html" %}
+    <div class="form-actions">
+      {% if conflict %}
+      <button class="button" type="submit">{{ copy.save_over_conflict }}</button>
+      <a class="button secondary" href="/notes/{{ entry.id }}">{{ copy.keep_saved_version }}</a>
+      {% else %}
+      <button class="button" type="submit">{{ copy.save_changes }}</button>
+      <a class="button secondary" href="/notes/{{ entry.id }}">{{ copy.cancel }}</a>
+      {% endif %}
+    </div>
+  </form>
+{% endblock %}

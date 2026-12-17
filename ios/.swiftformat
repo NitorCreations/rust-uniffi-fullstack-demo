@@ -1,0 +1,29 @@
+# https://github.com/nicklockwood/SwiftFormat
+
+# Swift
+--swift-version 6
+--exclude Fieldlog/Generated,Frameworks
+
+# format options
+--allman false
+--commas always
+--elseposition same-line
+--emptybraces no-space
+--importgrouping alpha
+--indent 4
+--indentcase true
+--linebreaks lf
+--maxwidth 100
+--ranges spaced
+--self insert
+--selfrequired
+--semicolons inline
+--tabwidth 4
+--trailingclosures
+--trimwhitespace always
+
+# rules
+--disable andOperator
+
+# Leave comment text and semantic line breaks to slb.
+--disable wrapSingleLineComments,docComments

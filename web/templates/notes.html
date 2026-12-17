@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ copy.notes_page_title }}{% endblock %}
+{% block notes_current %}aria-current="page"{% endblock %}
+{% block scripts %}
+  <meta name="htmx-config" content='{"allowEval":false,"allowScriptTags":false,"includeIndicatorStyles":false,"historyRestoreAsHxRequest":false}'>
+  <script src="{{ crate::routes::assets::asset_url("/static/htmx.min.js") }}" defer></script>
+  <script src="{{ crate::routes::assets::asset_url("/static/notes.js") }}" defer></script>
+{% endblock %}
+{% block content %}
+  <header class="page-intro">
+    <p class="eyebrow">{{ copy.eyebrow_journal }}</p>
+    <div class="page-intro-row">
+      <h1>{{ copy.notes_heading }}</h1>
+      <div class="form-actions">
+        <a class="button secondary" href="/notes/map">{{ copy.map_link }}</a>
+        <details class="export-menu">
+          <summary class="button secondary">{{ copy.export_menu }}</summary>
+          <ul>
+            <li><a href="/notes/export?format=geojson" download>{{ copy.export_geojson }}</a></li>
+            <li><a href="/notes/export?format=gpx" download>{{ copy.export_gpx }}</a></li>
+            <li><a href="/notes/export?format=csv" download>{{ copy.export_csv }}</a></li>
+          </ul>
+        </details>
+        {% if signed_in %}<a class="button" href="/notes/new">{{ copy.new_note }}</a>{% endif %}
+      </div>
+    </div>
+    {% if signed_in %}<p>{{ copy.notes_signed_in_intro }}</p>{% else %}
+    <p>{{ copy.notes_preview_intro }}</p>{% endif %}
+    <noscript><p><a href="/notes">{{ copy.notes_noscript_link }}</a> {{ copy.notes_noscript_suffix }}</p></noscript>
+  </header>
+  {% if let Some(undo) = undo %}
+  <div class="panel undo-banner" role="status">
+    <p>{{ copy.note_deleted }} <strong>{{ undo.title }}</strong></p>
+    <form method="post" action="/notes/{{ undo.id }}/restore">
+      <input type="hidden" name="csrf" value="{{ undo.csrf }}">
+      <button class="button secondary" type="submit">{{ copy.undo_delete }}</button>
+    </form>
+  </div>
+  {% endif %}
+  <form id="note-search" class="search" method="post" action="/notes" role="search" autocomplete="off"
+        data-live-list data-poll-seconds="{% if preview %}10{% else %}30{% endif %}"
+        hx-post="/notes" hx-trigger="submit, input changed delay:300ms from:#q, change from:select, notebook:poll" hx-target="#results"
+        hx-sync="this:replace" hx-indicator="#searching" hx-disabled-elt="find button[type='submit']" hx-request='{"timeout":8000}'>
+    <label for="q">{{ copy.search_label }}</label>
+    <div class="search-row">
+      <input id="q" name="q" type="search" value="{{ query }}" placeholder="{{ copy.search_placeholder }}" autocomplete="off" maxlength="120">
+      <button class="button" type="submit">{{ copy.search_button }}</button>
+      <button class="button secondary" type="submit">{{ copy.refresh_notes }}</button>
+    </div>
+    <div class="list-controls">
+      <label>{{ copy.filter_label }}
+        <select name="filter">
+          <option value="all"{% if filter == "all" %} selected{% endif %}>{{ copy.filter_all }}</option>
+          <option value="photo"{% if filter == "photo" %} selected{% endif %}>{{ copy.filter_photo }}</option>
+          <option value="location"{% if filter == "location" %} selected{% endif %}>{{ copy.filter_location }}</option>
+        </select>
+      </label>
+      {% if !tags.is_empty() %}
+      <label>{{ copy.tag_filter_label }}
+        <select name="tag">
+          <option value=""{% if tag.is_empty() %} selected{% endif %}>{{ copy.tag_filter_all }}</option>
+          {% for option in tags %}
+          <option value="{{ option }}"{% if option == tag %} selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% endif %}
+      <label>{{ copy.sort_label }}
+        <select name="sort">
+          <option value="newest"{% if sort == "newest" %} selected{% endif %}>{{ copy.sort_newest }}</option>
+          <option value="oldest"{% if sort == "oldest" %} selected{% endif %}>{{ copy.sort_oldest }}</option>
+          <option value="title"{% if sort == "title" %} selected{% endif %}>{{ copy.sort_title }}</option>
+        </select>
+      </label>
+    </div>
+    <span id="searching" class="searching" role="status" data-label="{{ copy.searching }}"></span>
+    <p id="search-error" class="form-error" role="alert" hidden
+       data-search-error="{{ copy.search_error }}"
+       data-pagination-error="{{ copy.pagination_error }}"
+       data-session-error="{{ copy.session_expired_error }}">{{ copy.search_error }}</p>
+  </form>
+  <div id="results">{{ results|safe }}</div>
+{% endblock %}

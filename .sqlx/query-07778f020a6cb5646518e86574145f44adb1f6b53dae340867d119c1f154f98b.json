@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO entries (id, owner_id, title, latitude, longitude)\n             VALUES ($1, $2, 'Pair constraint test', $3, $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Float8",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "07778f020a6cb5646518e86574145f44adb1f6b53dae340867d119c1f154f98b"
+}

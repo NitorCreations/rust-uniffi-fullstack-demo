@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO entries (id, owner_id, title) VALUES (uuidv7(), $1, 'Lichen elsewhere')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5b2a1550451b675b8a8e17e3c31ca2478ff14f2018745b36482ccff02694154f"
+}

@@ -1,0 +1,65 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM web_login_attempts WHERE state_hash = $1 AND browser_hash = $2 AND expires_at > now()\n         RETURNING nonce, verifier, destination, reauth_session",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "nonce",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "web_login_attempts",
+            "name": "nonce"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "verifier",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "web_login_attempts",
+            "name": "verifier"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "destination",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "web_login_attempts",
+            "name": "destination"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "reauth_session",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "web_login_attempts",
+            "name": "reauth_session"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bytea",
+        "Bytea"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "62f2d33187fc9536588d359edb12ab4bab209f0e263217a4ac6c99700baa73fd"
+}

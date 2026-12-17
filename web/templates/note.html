@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ copy.note_page_title }}{% endblock %}
+{% block scripts %}
+  <script src="{{ crate::routes::assets::asset_url("/static/notes.js") }}" defer></script>
+{% endblock %}
+{% block content %}
+  <a class="back-link" href="/notes">{{ copy.all_notes_link }}</a>
+  <article class="panel entry">
+    <header>
+      <p class="note-meta"><time datetime="{{ note.iso_date }}">{{ note.date }}</time></p>
+      <h1>{{ note.entry.title }}</h1>
+    </header>
+    {% if let Some(text) = note.entry.note %}<p class="note-body">{{ text }}</p>{% endif %}
+    {% if !note.entry.tags.is_empty() %}
+      <ul class="tag-list" aria-label="{{ copy.field_tags }}">{% for tag in note.entry.tags %}<li class="tag">{{ tag }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if !note.entry.photos.is_empty() %}
+      <div class="photo-gallery">
+      {% for photo in note.entry.photos %}
+        <figure class="attachment">
+          <img src="/notes/{{ note.entry.id }}/photos/{{ photo.id }}" alt="{{ copy.photo_alt }}" loading="lazy" decoding="async">
+          <figcaption class="photo-actions">
+            <button class="button secondary small js-only" type="button" data-open-lightbox data-photo-src="/notes/{{ note.entry.id }}/photos/{{ photo.id }}" hidden>{{ copy.view_full_photo }}</button>
+            <a class="button secondary small" href="/notes/{{ note.entry.id }}/photos/{{ photo.id }}" download="fieldlog-{{ note.entry.id }}-{{ loop.index }}.jpg">{{ copy.download_photo }}</a>
+          </figcaption>
+        </figure>
+      {% endfor %}
+      </div>
+      <dialog class="photo-lightbox" data-photo-lightbox aria-label="{{ copy.photo_alt }}">
+        <div class="photo-lightbox-bar">
+          <button class="button secondary small" type="button" data-close-lightbox>{{ copy.close_photo }}</button>
+        </div>
+        <img alt="{{ copy.photo_alt }}" decoding="async" data-lightbox-img>
+      </dialog>
+    {% endif %}
+    {% if let Some(audio) = note.entry.audio %}
+      <figure class="attachment audio-clip">
+        <figcaption><strong>{{ copy.audio_clip }}</strong> <span class="note-meta">{{ note.audio_duration().unwrap_or_default() }}</span></figcaption>
+        <audio controls preload="metadata" src="/notes/{{ note.entry.id }}/audio/{{ audio.id }}">{{ copy.audio_unsupported }}</audio>
+        <div class="photo-actions">
+          <a class="button secondary small" href="/notes/{{ note.entry.id }}/audio/{{ audio.id }}" download="fieldlog-{{ note.entry.id }}.m4a">{{ copy.download_audio }}</a>
+        </div>
+      </figure>
+    {% endif %}
+    {% if let Some(location) = note.coordinates %}
+      <div class="location">
+        <strong>{{ copy.saved_coordinates }}</strong>
+        <p class="location-value">{{ location }}</p>
+        <div class="location-actions">
+          <button class="button secondary small js-only" type="button" hidden
+                  data-copy-text="{% if let Some(plain) = note.plain_coordinates() %}{{ plain }}{% endif %}"
+                  data-copied-label="{{ copy.coordinates_copied }}"
+                  data-copy-label="{{ copy.coordinates_copy_action }}">{{ copy.coordinates_copy_action }}</button>
+          <a class="button secondary small" href="/notes/map?note={{ note.entry.id }}">{{ copy.show_on_map }}</a>
+          {% if let Some(url) = note.map_url() %}
+            <a class="button secondary small" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ copy.open_on_map }}</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+    <div class="share-actions">
+      <button class="button secondary small js-only" type="button" hidden
+              data-share-text="{{ note.share_text() }}" data-share-title="{{ note.entry.title }}"
+              data-copied-label="{{ copy.share_copied }}" data-share-label="{{ copy.share_note }}">{{ copy.share_note }}</button>
+    </div>
+    {% if signed_in %}
+      <div class="form-actions">
+        <a class="button secondary" href="/notes/{{ note.entry.id }}/edit">{{ copy.edit_note }}</a>
+        <a class="button danger" href="/notes/{{ note.entry.id }}/delete">{{ copy.delete_note }}</a>
+      </div>
+    {% else %}<a class="button secondary" href="/notes/{{ note.entry.id }}">{{ copy.refresh_note }}</a>{% endif %}
+  </article>
+{% endblock %}

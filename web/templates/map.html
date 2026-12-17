@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ copy.map_page_title }}{% endblock %}
+{% block notes_current %}aria-current="page"{% endblock %}
+{% block scripts %}
+  <link rel="stylesheet" href="{{ crate::routes::assets::asset_url("/static/leaflet.css") }}">
+  <script src="{{ crate::routes::assets::asset_url("/static/leaflet.js") }}" defer></script>
+  <script src="{{ crate::routes::assets::asset_url("/static/notes.js") }}" defer></script>
+{% endblock %}
+{% block content %}
+  <a class="back-link" href="/notes">{{ copy.all_notes_link }}</a>
+  <header class="page-intro">
+    <h1>{{ copy.map_heading }}</h1>
+    <p>{{ copy.map_intro }}</p>
+  </header>
+  {% if notes.is_empty() %}
+  <p class="panel">{{ copy.map_empty }}</p>
+  {% else %}
+  <div id="notes-map" class="notes-map" role="region" aria-label="{{ copy.map_label }}" hidden
+       data-tile-url="{{ tile_url }}" data-attribution="{{ copy.map_attribution }}"></div>
+  <h2>{{ copy.located_notes }}</h2>
+  <ul class="map-list">
+    {% for note in notes %}{% if let Some(location) = note.entry.location %}
+    <li id="map-note-{{ note.entry.id }}" data-map-note data-id="{{ note.entry.id }}"
+        data-lat="{{ location.latitude }}" data-lon="{{ location.longitude }}">
+      <a href="/notes/{{ note.entry.id }}">{{ note.entry.title }}</a>
+      <span class="note-meta"><time datetime="{{ note.iso_date }}">{{ note.date }}</time></span>
+      {% if let Some(coordinates) = note.coordinates %}<span class="location-value">{{ coordinates }}</span>{% endif %}
+    </li>
+    {% endif %}{% endfor %}
+  </ul>
+  {% endif %}
+{% endblock %}

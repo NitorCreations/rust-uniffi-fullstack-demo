@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM entries WHERE deleted_at <= now() - make_interval(secs => $1::int)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6f3ccdce2969959dc80235e6097873bf8f4a96e733b6d853430a61aee6e35e09"
+}

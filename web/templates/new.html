@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ copy.new_note_page_title }}{% endblock %}
+{% block notes_current %}aria-current="page"{% endblock %}
+{% block scripts %}
+  <script src="{{ crate::routes::assets::asset_url("/static/notes.js") }}" defer></script>
+{% endblock %}
+{% block content %}
+  <a class="back-link" href="/notes">{{ copy.all_notes_link }}</a>
+  <h1>{{ copy.new_note_heading }}</h1>
+  {% if let Some(message) = issue %}<p id="new-note-error" class="form-error" role="alert">{{ message }}</p>{% endif %}
+  <form class="panel entry edit-form" data-edit-form data-note-form method="post" action="/notes/new" enctype="multipart/form-data"
+        data-draft-scope="{{ draft_scope }}"{% if fresh %} data-draft-restore{% endif %}>
+    <p class="draft-notice" role="status" hidden data-draft-notice>{{ copy.draft_restored }} <button class="link-button" type="button" data-discard-draft>{{ copy.discard_draft }}</button></p>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="request_id" value="{{ request_id }}">
+    <div class="field-group">
+      <label for="title">{{ copy.field_title }}</label>
+      <input id="title" name="title" required maxlength="{{ title_max_chars }}" value="{{ title }}"
+             aria-describedby="{% if issue_target.title_invalid() %}new-note-error {% endif %}title-count"
+             {% if issue_target.title_invalid() %}aria-invalid="true"{% endif %}>
+      <p id="title-count" class="field-count" aria-live="polite" data-char-count-for="title" data-max="{{ title_max_chars }}" data-unit="{{ copy.characters_unit }}">{{ title_chars }} / {{ title_max_chars }} {{ copy.characters_unit }}</p>
+    </div>
+    <div class="field-group">
+      <label for="note">{{ copy.field_note }}</label>
+      <textarea id="note" name="note" rows="6" maxlength="{{ note_max_chars }}"
+                aria-describedby="{% if issue_target.note_invalid() %}new-note-error {% endif %}note-count"
+                {% if issue_target.note_invalid() %}aria-invalid="true"{% endif %}>{{ note }}</textarea>
+      <p id="note-count" class="field-count" aria-live="polite" data-char-count-for="note" data-max="{{ note_max_chars }}" data-unit="{{ copy.characters_unit }}">{{ note_chars }} / {{ note_max_chars }} {{ copy.characters_unit }}</p>
+    </div>
+    <div class="field-group" data-tag-field data-remove-label="{{ copy.remove_tag }}">
+      <label for="tags">{{ copy.field_tags }}</label>
+      <input id="tags" name="tags" value="{{ tags }}" autocomplete="off" maxlength="400"
+             aria-describedby="tags-hint" data-tag-input>
+      <p id="tags-hint" class="field-hint">{{ copy.field_tags_hint }}</p>
+      <ul class="tag-list" data-tag-chips hidden></ul>
+    </div>
+{% include "note_media_fields.html" %}
+    <div class="form-actions">
+      <button class="button" type="submit" data-submit-note>{{ copy.save_note }}</button>
+      <a class="button secondary" href="/notes">{{ copy.cancel }}</a>
+    </div>
+  </form>
+{% endblock %}

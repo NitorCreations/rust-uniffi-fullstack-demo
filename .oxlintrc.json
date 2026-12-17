@@ -1,0 +1,27 @@
+{
+  "$schema": "./web/node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "promise", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "ignorePatterns": ["web/static/htmx.min.js", "web/static/leaflet.js", "web/node_modules/**"],
+  "overrides": [
+    {
+      "files": ["web/static/**/*.js", "theme/preview/**/*.js"],
+      "env": {
+        "browser": true
+      }
+    },
+    {
+      "files": ["web/scripts/**/*.{js,mjs,ts}"],
+      "env": {
+        "node": true
+      },
+      "rules": {
+        "no-await-in-loop": "off"
+      }
+    }
+  ]
+}

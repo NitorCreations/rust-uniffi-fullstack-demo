@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH expired AS (DELETE FROM pending_uploads WHERE expires_at <= now() RETURNING object_key)\n         INSERT INTO photo_deletions (object_key) SELECT object_key FROM expired\n         ON CONFLICT (object_key) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "7b55efada814dcbe75468265a5d0fda3c52f8ff8a3e6406b830717fe01b39322"
+}

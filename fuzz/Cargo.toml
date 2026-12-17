@@ -1,0 +1,175 @@
+[package]
+name = "fieldlog-fuzz"
+description = "libFuzzer targets for Fieldlog's parsers, validators, and merge logic"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/NitorCreations/rust-uniffi-fullstack-demo"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# A workspace of its own: the targets need a nightly toolchain and sanitizer flags,
+# and `fuzz_target!` expands to `#[no_mangle]`, which the main workspace's `unsafe_code` lint denies.
+[workspace]
+
+[dependencies]
+api-types = { path = "../crates/api-types" }
+arbitrary = { version = "1.4", features = ["derive"] }
+axum = "0.8"
+backend = { path = "../backend", default-features = false, features = ["fuzzing"] }
+fieldlog-core = { path = "../crates/core", features = ["fuzzing"] }
+fieldlog-web = { path = "../web", default-features = false, features = ["fuzzing"] }
+fieldlog-web-common = { path = "../crates/web-common" }
+jiff = "1"
+libfuzzer-sys = "0.4"
+serde_json = "1"
+tokio = { version = "1", features = ["rt"] }
+uuid = "1"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "m4a_inspect"
+path = "fuzz_targets/m4a_inspect.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "title_order"
+path = "fuzz_targets/title_order.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "export_escaping"
+path = "fuzz_targets/export_escaping.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tag_normalize"
+path = "fuzz_targets/tag_normalize.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "entry_json"
+path = "fuzz_targets/entry_json.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "accept_language"
+path = "fuzz_targets/accept_language.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cookie_lookup"
+path = "fuzz_targets/cookie_lookup.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "media_range"
+path = "fuzz_targets/media_range.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "backend_jpeg_strip"
+path = "fuzz_targets/backend_jpeg_strip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "backend_jpeg_validate"
+path = "fuzz_targets/backend_jpeg_validate.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "backend_tokens"
+path = "fuzz_targets/backend_tokens.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "backend_config"
+path = "fuzz_targets/backend_config.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "backend_upload"
+path = "fuzz_targets/backend_upload.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "core_callback"
+path = "fuzz_targets/core_callback.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "core_urls_and_tokens"
+path = "fuzz_targets/core_urls_and_tokens.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "core_merge"
+path = "fuzz_targets/core_merge.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "core_stored_json"
+path = "fuzz_targets/core_stored_json.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "web_form_text"
+path = "fuzz_targets/web_form_text.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "web_time_zone"
+path = "fuzz_targets/web_time_zone.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "web_account_links"
+path = "fuzz_targets/web_account_links.rs"
+test = false
+doc = false
+bench = false

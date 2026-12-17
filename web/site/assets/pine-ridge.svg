@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#b8d7b6"/><stop offset="1" stop-color="#f5f4de"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#89bca4"/><stop offset="1" stop-color="#dce7c3"/>
+    </linearGradient>
+    <path id="tree" d="M0 0-12 24h6l-12 16h10l-13 16h18v10h6V56h18L8 40h10L6 24h6z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h560v300H0z"/>
+  <circle cx="420" cy="76" r="39" fill="#faf1cc"/>
+  <path d="M0 157 93 86l89 59 112-66 78 46 62-27 126 78v48H0z" fill="#92b9a2"/>
+  <path d="m0 174 85-48 109 59 68-47 83 40 95-42 120 25v70H0z" fill="#568e7c"/>
+  <path d="M0 204c101-24 193-21 276-18 94 4 141 3 284-2v116H0z" fill="url(#water)"/>
+  <path d="M183 227h125m40-10h73m-201 38h181m-74 17h75m-43-67h90m-347 38h78" stroke="#e9efd9" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <path d="M0 174c61 9 111 38 163 66l-59 17 89 43H0zm560 16c-29 11-71 41-96 60l39 9-37 41h94z" fill="#306c5d"/>
+  <g fill="#16574a">
+    <use href="#tree" transform="translate(24 125) scale(1.7)"/><use href="#tree" transform="translate(64 157) scale(1.35)"/>
+    <use href="#tree" transform="translate(98 176)"/><use href="#tree" transform="translate(516 165) scale(1.45)"/>
+    <use href="#tree" transform="translate(550 133) scale(1.75)"/>
+  </g>
+  <path d="M0 276q73-33 155 24H0zm560-13q-43 13-65 37h65z" fill="#0b3434"/>
+</svg>

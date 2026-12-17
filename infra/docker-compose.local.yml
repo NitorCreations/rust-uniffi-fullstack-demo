@@ -1,0 +1,79 @@
+# Local development stack: Postgres + backend.
+#   ./run-backend.sh
+# API and web UI: http://localhost:8080 (Android emulator: http://10.0.2.2:8080)
+name: fieldlog
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: fieldlog
+      POSTGRES_PASSWORD: ${FIELDLOG_POSTGRES_PASSWORD:?Set FIELDLOG_POSTGRES_PASSWORD in the root .env file (see infra/README.md)}
+      POSTGRES_DB: fieldlog
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      FIELDLOG_SCHEMA_REVISION: ${FIELDLOG_SCHEMA_REVISION:?Use ./run-backend.sh or ./infra/compose.sh}
+    ports:
+      - "127.0.0.1:${FIELDLOG_DB_PORT:-5432}:5432"
+    volumes:
+      - schema-db:/var/lib/postgresql
+      - ../backend/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      # The temporary server used to load the schema listens only on a Unix socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "fieldlog", "-d", "fieldlog"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  seed:
+    image: postgres:18-alpine
+    environment:
+      PGHOST: db
+      PGUSER: fieldlog
+      PGDATABASE: fieldlog
+      PGPASSWORD: ${FIELDLOG_POSTGRES_PASSWORD:?Set FIELDLOG_POSTGRES_PASSWORD in the root .env file (see infra/README.md)}
+    volumes:
+      - ./seed-if-empty.sql:/seed/seed-if-empty.sql:ro
+      - ../scripts/seed-db.sql:/seed/seed-db.sql:ro
+    command:
+      - psql
+      - -X
+      - --single-transaction
+      - --set=ON_ERROR_STOP=1
+      - --set=seed_enabled=${FIELDLOG_SEED_DB:-true}
+      - --file=/seed/seed-if-empty.sql
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    labels:
+      dev.fieldlog.schema-revision: ${FIELDLOG_SCHEMA_REVISION:?Use ./run-backend.sh or ./infra/compose.sh}
+    environment:
+      DATABASE_URL: postgres://fieldlog:${FIELDLOG_POSTGRES_PASSWORD:?Set FIELDLOG_POSTGRES_PASSWORD in the root .env file (see infra/README.md)}@db:5432/fieldlog
+      API_ENV:
+      # Docker forwards the loopback-only host port to the container's network interface.
+      FIELDLOG_LOOPBACK_PUBLICATION: "true"
+      AUTH_DEV_ANONYMOUS: ${FIELDLOG_AUTH_DEV_ANONYMOUS:-true}
+      OIDC_ISSUER:
+      OIDC_AUDIENCE:
+      OIDC_ALLOWED_CLIENTS:
+      OIDC_JWKS_URL:
+      # Metrics are served on a separate admin listener, published on loopback only.
+      ADMIN_ADDRESS: 0.0.0.0:9090
+      PHOTOS_LOCAL_DIR: /var/lib/fieldlog/photos
+    volumes:
+      - photos-data:/var/lib/fieldlog/photos
+    ports:
+      - "127.0.0.1:${FIELDLOG_ADMIN_PORT:-9090}:9090"
+    depends_on:
+      db:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+
+volumes:
+  photos-data:
+  schema-db:
+    # The wrapper provisions each revision independently of Compose's resource labels.
+    external: true
+    name: ${COMPOSE_PROJECT_NAME}_db-data-${FIELDLOG_SCHEMA_REVISION:?Use ./run-backend.sh or ./infra/compose.sh}

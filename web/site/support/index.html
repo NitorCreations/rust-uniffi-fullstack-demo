@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Get help with notebook permissions and learn how to report a problem without sharing your notes.">
+  <meta name="theme-color" content="#f8f8ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101c1a" media="(prefers-color-scheme: dark)">
+  <link rel="alternate" hreflang="en" href="/support/">
+  <link rel="alternate" hreflang="fi" href="/fi/support/">
+  <title>Support — Fieldlog</title>
+  <link rel="icon" href="/assets/fieldlog-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/theme.css?v=2">
+  <link rel="stylesheet" href="/assets/site.css?v=3">
+  <script src="/assets/theme.js"></script>
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="site-width masthead-inner">
+      <a class="wordmark" href="/">
+        <img src="/assets/fieldlog-icon.svg" alt="" width="40" height="40">
+        <span>Fieldlog</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/support/" aria-current="page">Support</a>
+        <a class="nav-availability" href="/#availability">Availability <span aria-hidden="true">↘</span></a>
+        <!-- signed-in-nav -->
+        <!-- fieldlog:account-nav Account -->
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-picker" role="group" aria-label="Language">
+          <a class="lang-option" href="/fi/support/" lang="fi" hreflang="fi" aria-label="Vaihda kieleksi suomi">FI</a>
+          <span class="lang-option" aria-current="true" lang="en">EN</span>
+        </div>
+        <button class="theme-button" type="button" data-theme-toggle data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme" hidden>
+          <svg class="theme-icon theme-icon-moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="theme-icon theme-icon-sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-width document" id="main" tabindex="-1">
+    <header class="document-header">
+      <h1>Support</h1>
+      <p class="document-lede">Help with permissions, local setup, and troubleshooting the Fieldlog demo.</p>
+      <aside class="demo-note" aria-labelledby="demo-note-title">
+        <p class="eyebrow" id="demo-note-title">Demo content</p>
+        <p>Fieldlog is a technical demo with no hosted service or app store release.
+          This page shows how the static site and its localization are set up for a real app.</p>
+      </aside>
+    </header>
+    <div class="document-body">
+      <section>
+        <h2>About this demo</h2>
+        <p>Fieldlog is an open-source technical demonstration of a shared Rust core via UniFFI with native iOS, Mac, and Android apps and a Rust web client.
+          For setup instructions and architecture notes, see the repository documentation.</p>
+      </section>
+      <section>
+        <h2>Reporting a problem</h2>
+        <p>Include these details:</p>
+        <ul>
+          <li>Which device, OS version, and toolchain version you’re using.</li>
+          <li>What you did just before the problem, what you expected, and what happened instead.</li>
+          <li>Whether it happens every time or only in certain circumstances.</li>
+        </ul>
+        <p>Leave out personal photos, coordinates, and credentials. Recreate issues with sample data whenever possible.</p>
+      </section>
+      <section>
+        <h2>If location or photos aren’t working</h2>
+        <p>Check the app’s permissions in your device settings. Location and photos are optional; you can still write a text-only note. If the Map tab lists coordinates without a map preview, the build may not have map tiles configured.</p>
+      </section>
+      <section>
+        <h2>Building the apps</h2>
+        <p>See <a href="/#availability">platform availability</a> for iOS, Mac, and Android source builds.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-width footer-inner">
+      <a class="wordmark" href="/">
+        <img src="/assets/fieldlog-icon.svg" alt="" width="32" height="32">
+        <span>Fieldlog</span>
+      </a>
+      <p>A pocket notebook for the outdoors.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/support/" aria-current="page">Support</a>
+        <div class="footer-lang" role="group" aria-label="Language">
+          <span class="footer-lang-label">Language:</span>
+          <a href="/fi/support/" lang="fi" hreflang="fi">Suomi</a>
+          <span aria-hidden="true">/</span>
+          <span class="footer-lang-current" aria-current="true" lang="en">English</span>
+        </div>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

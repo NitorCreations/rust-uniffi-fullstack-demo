@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO mutation_receipts (owner_id, request_id, entry_id, digest) SELECT $1, uuidv7(), $2, decode(repeat('00',32),'hex') FROM generate_series(2,$3::bigint)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "12aae2b4aa9ab3e0a5033449646ed78c9ab7aac80b778e6ba66df3291dcc7638"
+}

@@ -1,0 +1,219 @@
+# XcodeGen spec: generates Fieldlog.xcodeproj (gitignored).
+#   brew install xcodegen
+#   ../scripts/build-ios.sh --debug --open
+name: Fieldlog
+options:
+  bundleIdPrefix: dev.fieldlog
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+schemes:
+  Fieldlog:
+    build:
+      targets:
+        Fieldlog: all
+    test:
+      gatherCoverageData: true
+      coverageTargets:
+        - Fieldlog
+      targets:
+        - FieldlogTests
+        - FieldlogUITests
+  FieldlogMac:
+    build:
+      targets:
+        FieldlogMac: all
+    test:
+      gatherCoverageData: true
+      coverageTargets:
+        - FieldlogMac
+      targets:
+        - FieldlogMacTests
+        - FieldlogMacUITests
+targets:
+  Fieldlog:
+    type: application
+    platform: iOS
+    configFiles:
+      Debug: Fieldlog.xcconfig
+      Release: Fieldlog.xcconfig
+    sources:
+      - path: Fieldlog
+        excludes: [Info.plist, Info-Debug.plist, "*.entitlements", "macOS/**"]
+    dependencies:
+      # Static library: linked into the app binary, nothing to embed.
+      - framework: Frameworks/FieldlogCore.xcframework
+        embed: false
+      # The widget and control extension, embedded in the iPhone and iPad app only.
+      - target: FieldlogWidgets
+    preBuildScripts:
+      - name: Verify release Rust core
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(SRCROOT)/../scripts/verify-ios-release-core.sh
+          - $(SRCROOT)/../common.sh
+          - $(SRCROOT)/Frameworks/.fieldlog-core-profile
+          - $(SRCROOT)/Frameworks/FieldlogCore.xcframework/ios-arm64/libfieldlog_core.a
+          - $(SRCROOT)/Frameworks/FieldlogCore.xcframework/ios-arm64-simulator/libfieldlog_core.a
+        script: '"$SRCROOT/../scripts/verify-ios-release-core.sh"'
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.fieldlog.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Fieldlog
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_UIColorName: LaunchBackground
+        # Info.plist declares the scene manifest, which keeps the iPad app to one window.
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: NO
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        # The Rust staticlib has no bitcode and only arm64 slices.
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+      configs:
+        Release:
+          INFOPLIST_FILE: Fieldlog/Info.plist
+          CODE_SIGN_ENTITLEMENTS: Fieldlog/Fieldlog-Release.entitlements
+        Debug:
+          INFOPLIST_FILE: Fieldlog/Info-Debug.plist
+          FIELDLOG_CALLBACK_SCHEME: $(FIELDLOG_NATIVE_DEBUG_SCHEME)
+          INFOPLIST_KEY_NSLocalNetworkUsageDescription: This app connects to the development backend on your local network to sync notes.
+  # The Home Screen widget and Control Center control that open the new-note editor.
+  # It shares only the quick entry link with the app and needs no Rust core.
+  FieldlogWidgets:
+    type: app-extension
+    platform: iOS
+    configFiles:
+      Debug: Fieldlog.xcconfig
+      Release: Fieldlog.xcconfig
+    sources:
+      - path: FieldlogWidgets
+        excludes: [Info.plist]
+      - path: Fieldlog/QuickEntryLink.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.fieldlog.app.widgets
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: FieldlogWidgets/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Fieldlog
+        SKIP_INSTALL: YES
+  # The Mac App Store app compiles the same sources, plus the Mac-only files in Fieldlog/macOS.
+  FieldlogMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "15.0"
+    configFiles:
+      Debug: Fieldlog.xcconfig
+      Release: Fieldlog.xcconfig
+    sources:
+      - path: Fieldlog
+        excludes: [Info.plist, Info-Debug.plist, "*.entitlements"]
+    dependencies:
+      - framework: Frameworks/FieldlogCore.xcframework
+        embed: false
+    preBuildScripts:
+      - name: Verify release Rust core
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(SRCROOT)/../scripts/verify-ios-release-core.sh
+          - $(SRCROOT)/../common.sh
+          - $(SRCROOT)/Frameworks/.fieldlog-core-profile
+          - $(SRCROOT)/Frameworks/FieldlogCore.xcframework/macos-arm64_x86_64/libfieldlog_core.a
+        script: '"$SRCROOT/../scripts/verify-ios-release-core.sh"'
+    settings:
+      base:
+        PRODUCT_NAME: Fieldlog
+        PRODUCT_BUNDLE_IDENTIFIER: dev.fieldlog.mac
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Fieldlog
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        FIELDLOG_AUTH_CALLBACK_HOST: $(FIELDLOG_MACOS_AUTH_CALLBACK_HOST)
+      configs:
+        Release:
+          INFOPLIST_FILE: Fieldlog/Info.plist
+          CODE_SIGN_ENTITLEMENTS: Fieldlog/macOS/FieldlogMac-Release.entitlements
+        Debug:
+          INFOPLIST_FILE: Fieldlog/Info-Debug.plist
+          CODE_SIGN_ENTITLEMENTS: Fieldlog/macOS/FieldlogMac.entitlements
+          FIELDLOG_CALLBACK_SCHEME: $(FIELDLOG_MACOS_NATIVE_DEBUG_SCHEME)
+  FieldlogMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "15.0"
+    configFiles:
+      Debug: Fieldlog.xcconfig
+      Release: Fieldlog.xcconfig
+    sources: [FieldlogTests]
+    dependencies:
+      - target: FieldlogMac
+    settings:
+      base:
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        # The Mac app keeps the product name Fieldlog, so the target name does not locate it.
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Fieldlog.app/Contents/MacOS/Fieldlog
+        BUNDLE_LOADER: $(TEST_HOST)
+  FieldlogMacUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    deploymentTarget: "15.0"
+    configFiles:
+      Debug: Fieldlog.xcconfig
+      Release: Fieldlog.xcconfig
+    sources: [FieldlogMacUITests]
+    dependencies:
+      - target: FieldlogMac
+    settings:
+      base:
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: FieldlogMac
+  FieldlogTests:
+    type: bundle.unit-test
+    platform: iOS
+    configFiles:
+      Debug: Fieldlog.xcconfig
+      Release: Fieldlog.xcconfig
+    sources: [FieldlogTests]
+    dependencies:
+      - target: Fieldlog
+    settings:
+      base:
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+  FieldlogUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    configFiles:
+      Debug: Fieldlog.xcconfig
+      Release: Fieldlog.xcconfig
+    sources: [FieldlogUITests]
+    dependencies:
+      - target: Fieldlog
+    settings:
+      base:
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64

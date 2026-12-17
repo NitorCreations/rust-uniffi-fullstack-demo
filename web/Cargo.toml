@@ -1,0 +1,40 @@
+[package]
+name = "fieldlog-web"
+description = "Fieldlog marketing pages and browser notebook routes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["local-dev"]
+local-dev = []
+# Exposes otherwise private text helpers to the targets in fuzz/.
+fuzzing = []
+
+[[example]]
+name = "playwright_fixture"
+required-features = ["local-dev"]
+# Run the argument parser tests, which Cargo skips in examples by default.
+test = true
+
+[dependencies]
+api-types.workspace = true
+askama.workspace = true
+axum.workspace = true
+fieldlog-web-common.workspace = true
+# The bundled time zone database resolves the viewer's zone on hosts without /usr/share/zoneinfo.
+jiff = { workspace = true, features = ["tzdb-bundle-always"] }
+serde.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+clap.workspace = true
+tokio = { workspace = true, features = ["macros", "net", "rt-multi-thread", "sync"] }
+tower.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <header class="page-intro">
+    <p class="eyebrow">{{ copy.eyebrow_journal }}</p>
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+  </header>
+  <a class="button" href="{{ action_href }}">{{ action_label }}</a>
+{% endblock %}

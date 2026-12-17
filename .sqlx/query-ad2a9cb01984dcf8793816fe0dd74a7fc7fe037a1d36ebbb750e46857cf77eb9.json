@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO deleted_identities (issuer, subject) SELECT issuer, subject FROM account_identities",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "ad2a9cb01984dcf8793816fe0dd74a7fc7fe037a1d36ebbb750e46857cf77eb9"
+}

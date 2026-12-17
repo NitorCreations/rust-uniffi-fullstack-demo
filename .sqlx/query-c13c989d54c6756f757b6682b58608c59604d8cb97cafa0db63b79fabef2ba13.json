@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO entries (id, owner_id, title) SELECT uuidv7(), $1, 'seed' FROM generate_series(2, $2::int)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c13c989d54c6756f757b6682b58608c59604d8cb97cafa0db63b79fabef2ba13"
+}

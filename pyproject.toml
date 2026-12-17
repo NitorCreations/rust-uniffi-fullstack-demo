@@ -1,0 +1,80 @@
+# Python helper, verification, and infrastructure scripts for Fieldlog.
+# Scripts with third-party dependencies declare them inline (PEP 723), so `uv run --script` runs them in isolation.
+# This project pins the Python development tools (`uv run ruff`, `uv run ty`) and provides their type-checking stubs.
+[project]
+name = "fieldlog-scripts"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.5",
+    "ty>=0.0.107",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+src = ["scripts", "tests"]
+
+[tool.ruff.lint]
+# https://docs.astral.sh/ruff/rules/
+select = [
+    "ANN",
+    "ASYNC",
+    "B",
+    "BLE",
+    "C4",
+    "D",
+    "DTZ",
+    "E",
+    "EXE",
+    "F",
+    "FA",
+    "FLY",
+    "FURB",
+    "G",
+    "I",
+    "INT",
+    "ISC",
+    "LOG",
+    "N",
+    "PERF",
+    "PGH",
+    "PIE",
+    "PL",
+    "PT",
+    "PTH",
+    "PYI",
+    "RET",
+    "RUF",
+    "S",
+    "SIM",
+    "T10",
+    "TC",
+    "TRY",
+    "UP",
+    "W",
+    "YTT",
+]
+# Module docstrings start on the line after the opening quotes, which D212 would reject.
+ignore = ["D212"]
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests use assertions and literal expected fixture values, not production input validation or unexplained constants.
+"**/test_*.py" = ["S101", "PLR2004"]
+"**/test-*.py" = ["S101", "PLR2004"]
+[tool.ty.environment]
+python-platform = "all"

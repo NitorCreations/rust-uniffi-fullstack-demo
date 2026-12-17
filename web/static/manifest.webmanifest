@@ -1,0 +1,20 @@
+{
+  "name": "Fieldlog",
+  "short_name": "Fieldlog",
+  "description": "Field notes with photos and locations.",
+  "id": "/notes",
+  "start_url": "/notes",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f8ef",
+  "theme_color": "#f8f8ef",
+  "icons": [{ "src": "/assets/fieldlog-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }],
+  "shortcuts": [
+    {
+      "name": "New note",
+      "short_name": "New note",
+      "url": "/notes/new",
+      "icons": [{ "src": "/assets/fieldlog-icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

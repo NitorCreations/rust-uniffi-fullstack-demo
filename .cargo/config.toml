@@ -1,0 +1,8 @@
+[alias]
+xtask = "run --package xtask --"
+
+[env]
+# Normal builds use checked-in query metadata, even if DATABASE_URL is set for tests.
+SQLX_OFFLINE = "true"
+# Match ios/project.yml for rustc and native dependencies such as AWS-LC.
+IPHONEOS_DEPLOYMENT_TARGET = { value = "18.0", force = true }

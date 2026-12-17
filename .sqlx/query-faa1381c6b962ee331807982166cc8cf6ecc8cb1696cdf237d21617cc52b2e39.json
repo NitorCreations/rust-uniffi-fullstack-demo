@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM web_sessions WHERE last_seen <= now() - make_interval(secs => $1::int)\n                 OR created_at <= now() - make_interval(secs => $2::int)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "faa1381c6b962ee331807982166cc8cf6ecc8cb1696cdf237d21617cc52b2e39"
+}
